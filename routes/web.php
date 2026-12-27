@@ -20,6 +20,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PembelajaranController;
 use App\Http\Controllers\PostReactionController;
+use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\RaportXii6Controller;
 use App\Http\Controllers\SitemapController;
 use App\Models\Activity;
@@ -206,6 +207,7 @@ Route::delete('/gtk2026/evidence/{evidence}/media', [Gtk2026Controller::class, '
 Route::get('/gtk2026/evidence/{evidence}/media', [Gtk2026Controller::class, 'privateMedia'])->where('evidence', '[a-z]+')->middleware('auth')->name('gtk2026.evidence.media');
 Route::get('/jasa-aplikasi', [LandingPageController::class, 'services'])->name('services');
 Route::get('/raport-xii6', RaportXii6Controller::class)->name('raport.xii6');
+Route::get('/storage/{path}', PublicStorageController::class)->where('path', '.*')->name('storage.public');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // Microsite Pembelajaran Informatika Kelas XII (Belajar Membaca Kode Python)
