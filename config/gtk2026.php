@@ -7,6 +7,15 @@ return [
     'event' => 'Apresiasi GTK 2026',
     'category' => 'Guru Dedikatif',
     'presenter' => ['name' => 'Nizar Suryadi, S.T.', 'role' => 'Guru Informatika', 'school' => 'SMA Negeri 4 Tasikmalaya'],
+    'case_study_slug' => 'sasti-sistem-aplikasi-sekolah-terintegrasi-6aa4266a3c82e',
+    'entity_summary' => 'SASTI adalah Sistem Aplikasi Sekolah Terintegrasi yang dikembangkan Nizar Suryadi untuk mendukung administrasi, pembelajaran, BK, komunikasi orang tua, dan layanan sekolah di SMA Negeri 4 Tasikmalaya.',
+    'entity_services' => [
+        ['title' => 'Administrasi & Presensi Digital', 'description' => 'Pencatatan keterlambatan, presensi harian, perizinan siswa, dan pengingat petugas piket dalam satu alur terpadu.'],
+        ['title' => 'Pembelajaran & Akademik', 'description' => 'Pengelolaan rombongan belajar, mata pelajaran, materi, kuis, evaluasi, dan analisis hasil belajar.'],
+        ['title' => 'BK & E-Konseling', 'description' => 'Pendampingan siswa berjenjang mulai dari teguran, SP1–SP3, panggilan orang tua, hingga dokumentasi home visit.'],
+        ['title' => 'WhatsApp Gateway Orang Tua', 'description' => 'Notifikasi presensi dan informasi penting sekolah dikirim lebih cepat kepada orang tua secara otomatis.'],
+        ['title' => 'PILKETOS & Layanan Sekolah', 'description' => 'Pemilihan ketua OSIS digital (1.338 suara pada 2026), perpustakaan, jurnal pembiasaan siswa, dan portal e-alumni.'],
+    ],
     'assets' => [
         'profile' => 'assets/gtk2026/profile/nizar.webp',
         'school_logo' => 'assets/gtk2026/profile/logo-sman4.png',

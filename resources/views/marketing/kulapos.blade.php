@@ -2,6 +2,55 @@
     'pageTitle' => 'KulaPOS — Aplikasi Kasir Offline UMKM | Zarnizar',
     'pageDescription' => 'Kenali KulaPOS, aplikasi kasir Android offline untuk UMKM. Lihat demo, paket promo, dan konsultasikan kebutuhan toko.',
 ])
+@push('structured_data')
+@php
+    $kulaposJsonLd = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'SoftwareApplication',
+                'name' => 'KulaPOS',
+                'applicationCategory' => 'BusinessApplication',
+                'operatingSystem' => 'Android',
+                'url' => route('kulapos'),
+                'description' => 'Aplikasi kasir Android offline untuk UMKM yang membantu mencatat transaksi usaha tanpa ketergantungan koneksi internet.',
+                'author' => [
+                    '@type' => 'Person',
+                    'name' => 'Nizar Suryadi, S.T.',
+                    'url' => route('profil'),
+                ],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'price' => '500000',
+                    'priceCurrency' => 'IDR',
+                ],
+            ],
+            [
+                '@type' => 'FAQPage',
+                'mainEntity' => [
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apakah KulaPOS harus selalu terhubung ke internet?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'KulaPOS adalah aplikasi kasir Android offline untuk pencatatan transaksi. Tanyakan kebutuhan koneksi pada proses instalasi atau layanan lain saat demo.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apa yang termasuk harga Rp500.000?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Ini harga peluncuran/piloting, dengan harga normal Rp750.000. Rincian paket, instalasi, orientasi, dan dukungan mengikuti penawaran serta persetujuan.',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($kulaposJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 @section('content')
 <section class="sales-section sales-hero">
     <div class="sales-shell sales-hero-grid">

@@ -33,12 +33,29 @@ class LandingPageController extends Controller
             })
             ->orderByDesc('published_at')->orderByDesc('id')->take(3)->get();
 
+        $portfolios = $page === 'services'
+            ? Portfolio::where('is_active', true)->whereNotNull('slug')->where('slug', '!=', '')->orderBy('sort_order')->latest()->take(6)->get()
+            : collect();
+
+        $caseStudyUrls = [];
+
+        if ($page === 'services') {
+            $sastiPortfolio = $portfolios->first(fn (Portfolio $item): bool => str_contains(strtolower($item->slug.' '.$item->title), 'sasti'));
+            $coreErpPortfolio = $portfolios->first(fn (Portfolio $item): bool => str_contains(strtolower($item->slug.' '.$item->title), 'core-erp')
+                || str_contains(strtolower($item->title), 'core erp'));
+
+            $caseStudyUrls = [
+                'sasti' => $sastiPortfolio ? route('portfolio.show', $sastiPortfolio->slug) : route('gtk2026'),
+                'kulapos' => route('kulapos'),
+                'core_erp' => $coreErpPortfolio ? route('portfolio.show', $coreErpPortfolio->slug) : '#pengalaman',
+            ];
+        }
+
         return view('marketing.'.$page, [
             'settings' => Setting::pluck('value', 'key')->toArray(),
             'relatedPosts' => $relatedPosts,
-            'portfolios' => $page === 'services'
-                ? Portfolio::where('is_active', true)->whereNotNull('slug')->where('slug', '!=', '')->orderBy('sort_order')->latest()->take(6)->get()
-                : collect(),
+            'portfolios' => $portfolios,
+            'caseStudyUrls' => $caseStudyUrls,
         ]);
     }
 }

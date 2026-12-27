@@ -14,7 +14,7 @@ test('public sales pages have canonical SEO and no analytics until configured', 
         ->assertSee('name="twitter:card"', false)
         ->assertDontSee('googletagmanager.com/gtag/js');
 })->with([
-    ['/', 'Zarnizar — Media Pembelajaran Informatika &amp; Inovasi Teknologi Pendidikan'],
+    ['/', 'Zarnizar | Pembelajaran Informatika, Python &amp; Solusi Digital Tasikmalaya'],
     ['/kulapos', 'KulaPOS — Aplikasi Kasir Offline UMKM | Zarnizar'],
     ['/jasa-aplikasi', 'Jasa Pembuatan Aplikasi Web Tasikmalaya | Zarnizar'],
 ]);
@@ -82,6 +82,7 @@ test('sitemap includes sales pages and published content while excluding drafts 
 
     expect($locations)->toContain(
         url('/'),
+        route('profil'),
         route('pembelajaran.index'),
         route('pembelajaran.asesmen'),
         route('gtk2026'),

@@ -3,6 +3,58 @@
 @section('title', 'Pertemuan ' . $pertemuan['nomor'] . ': ' . $pertemuan['judul'] . ' — Zarnizar Learning')
 @section('meta_description', $pertemuan['ringkasan'])
 
+@push('structured_data')
+@php
+    $lessonJsonLd = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'LearningResource',
+                'name' => 'Pertemuan '.$pertemuan['nomor'].': '.$pertemuan['judul'],
+                'description' => $pertemuan['ringkasan'],
+                'url' => route('pembelajaran.pertemuan', $id),
+                'inLanguage' => 'id-ID',
+                'educationalLevel' => 'SMA/SMK Kelas XII',
+                'isPartOf' => [
+                    '@type' => 'Course',
+                    'name' => 'Kurikulum membaca kode Python',
+                    'url' => route('pembelajaran.index'),
+                ],
+                'author' => [
+                    '@type' => 'Person',
+                    'name' => $meta['pengajar']['nama'] ?? 'Nizar Suryadi, S.T.',
+                    'url' => route('profil'),
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 1,
+                        'name' => 'Zarnizar',
+                        'item' => route('site.home'),
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 2,
+                        'name' => 'Kurikulum membaca kode Python',
+                        'item' => route('pembelajaran.index'),
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 3,
+                        'name' => 'Pertemuan '.$pertemuan['nomor'],
+                        'item' => route('pembelajaran.pertemuan', $id),
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($lessonJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
 <div class="py-4 py-lg-5">
     <div class="container">
@@ -11,7 +63,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.index') }}" class="text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.index') }}" class="text-decoration-none">Kurikulum membaca kode Python</a></li>
                     <li class="breadcrumb-item active fw-bold" aria-current="page">Pertemuan {{ $pertemuan['nomor'] }}</li>
                 </ol>
             </nav>
@@ -497,7 +549,7 @@
         <div class="zl-card p-4 bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
                 <a href="{{ route('pembelajaran.index') }}" class="btn btn-outline-dark border-2">
-                    <i class="bi bi-house"></i> Kembali ke Beranda
+                    <i class="bi bi-journal-code"></i> Kurikulum membaca kode Python
                 </a>
             </div>
 

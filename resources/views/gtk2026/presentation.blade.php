@@ -5,10 +5,131 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#091a30">
     <meta name="description" content="{{ $gtk['description'] }}">
-    @if($private)<meta name="robots" content="noindex, nofollow">@endif
+    @if($private)
+        <meta name="robots" content="noindex, nofollow">
+    @else
+        <meta name="robots" content="index, follow">
+    @endif
     <title>{{ $gtk['title'] }} | Nizar Suryadi</title>
     <link rel="canonical" href="{{ route('gtk2026') }}">
+    <meta property="og:site_name" content="Zarnizar">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ $gtk['title'] }} | Nizar Suryadi">
+    <meta property="og:description" content="{{ $gtk['description'] }}">
+    <meta property="og:url" content="{{ route('gtk2026') }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $gtk['title'] }} | Nizar Suryadi">
+    <meta name="twitter:description" content="{{ $gtk['description'] }}">
+    @php
+        $sastiJsonLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'SoftwareApplication',
+            'name' => 'SASTI — Sistem Aplikasi Sekolah Terintegrasi',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => route('gtk2026'),
+            'description' => $gtk['entity_summary'],
+            'inLanguage' => 'id-ID',
+            'author' => [
+                '@type' => 'Person',
+                'name' => $gtk['presenter']['name'],
+                'url' => route('profil'),
+                'jobTitle' => $gtk['presenter']['role'],
+                'worksFor' => [
+                    '@type' => 'EducationalOrganization',
+                    'name' => $gtk['presenter']['school'],
+                    'url' => 'https://sman4-tsm.sch.id/',
+                ],
+            ],
+            'sameAs' => [
+                'https://sman4-tsm.sch.id/',
+                'https://siaga.sman4-tsm.sch.id/',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($sastiJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @vite(['resources/css/gtk2026.css', 'resources/js/gtk2026.js'])
+    <style>
+        body.gtk-enhanced:not(.gtk-present) {
+            overflow-y: auto;
+        }
+        .gtk-entity-summary {
+            padding: 108px 4.5vw 40px;
+            background: linear-gradient(180deg, #091a30 0%, #0d223d 100%);
+            border-bottom: 1px solid var(--gtk-line);
+            color: var(--gtk-white);
+        }
+        .gtk-entity-summary-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gtk-entity-summary h2 {
+            margin: 8px 0 12px;
+            font-size: clamp(22px, 2.4vw, 32px);
+            line-height: 1.25;
+        }
+        .gtk-entity-lead {
+            margin: 0 0 20px;
+            max-width: 920px;
+            color: #d7e3f3;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+        .gtk-entity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .gtk-entity-card {
+            background: rgba(16, 37, 62, 0.82);
+            border: 1px solid var(--gtk-line);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .gtk-entity-card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            color: var(--gtk-gold);
+        }
+        .gtk-entity-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #cbd8ea;
+            line-height: 1.5;
+        }
+        .gtk-entity-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .gtk-entity-link {
+            color: #93c5fd;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .gtk-present .gtk-entity-summary,
+        :fullscreen .gtk-entity-summary {
+            display: none;
+        }
+        @media print {
+            .gtk-entity-summary {
+                padding: 20px 0;
+                background: transparent;
+                color: #091a30;
+            }
+            .gtk-entity-lead,
+            .gtk-entity-card p {
+                color: #122943;
+            }
+            .gtk-entity-card h3 {
+                color: #091a30;
+            }
+        }
+    </style>
 </head>
 <body class="gtk-page" data-gtk data-worker="{{ $private || Vite::isRunningHot() ? '' : route('gtk2026.worker') }}" data-scope="{{ route('gtk2026', [], false) }}">
     <a class="gtk-skip" href="#slides">Langsung ke presentasi</a>
@@ -24,6 +145,25 @@
         </div>
         <button class="gtk-button gtk-button-small gtk-js-only" type="button" data-evidence-open><x-gtk-icon name="folder" /> Bukti <kbd>B</kbd></button>
     </header>
+    <section id="ringkasan-sasti" class="gtk-entity-summary" aria-labelledby="sasti-summary-heading">
+        <div class="gtk-entity-summary-inner">
+            <p class="gtk-eyebrow"><span></span>Ringkasan Entitas · SASTI (2022–2026)</p>
+            <h2 id="sasti-summary-heading">Mengenal SASTI — Sistem Aplikasi Sekolah Terintegrasi</h2>
+            <p class="gtk-entity-lead">{{ $gtk['entity_summary'] }}</p>
+            <div class="gtk-entity-grid">
+                @foreach($gtk['entity_services'] as $service)
+                    <article class="gtk-entity-card">
+                        <h3>{{ $service['title'] }}</h3>
+                        <p>{{ $service['description'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+            <div class="gtk-entity-actions">
+                <a class="gtk-button gtk-primary" href="#slides">Mulai Presentasi 8 Slide ↓</a>
+                <a class="gtk-entity-link" href="{{ route('portfolio.show', $gtk['case_study_slug']) }}">studi kasus SASTI untuk digitalisasi sekolah →</a>
+            </div>
+        </div>
+    </section>
     <main id="slides" class="gtk-deck" aria-label="Presentasi delapan slide">
         @foreach($gtk['slides'] as $slide)
             @php($documentation = $slideEvidence[$slide['id']] ?? [])

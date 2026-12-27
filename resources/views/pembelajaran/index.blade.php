@@ -1,7 +1,34 @@
 @extends('pembelajaran.layout')
 
 @section('title', 'Zarnizar Learning — Belajar Membaca Kode Python')
-@section('meta_description', 'Modul interaktif Informatika Kelas XII SMA Negeri 4 Tasikmalaya: Mengembangkan kemampuan membaca, memahami alur eksekusi, dan memprediksi output kode Python sederhana.')
+@section('meta_description', 'Materi belajar Python untuk siswa SMA/SMK: panduan membaca kode Python langkah demi langkah, visual code tracing, playground interaktif, dan asesmen mandiri di Zarnizar Learning.')
+
+@push('structured_data')
+@php
+    $courseJsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Course',
+        'name' => 'Zarnizar Learning — Belajar Membaca Kode Python',
+        'description' => 'Materi belajar Python untuk siswa SMA/SMK yang membahas cara membaca kode Python langkah demi langkah: variabel, percabangan if-else, list, perulangan for, dan latihan prediksi output.',
+        'inLanguage' => 'id-ID',
+        'educationalLevel' => 'SMA/SMK Kelas XII',
+        'url' => route('pembelajaran.index'),
+        'provider' => [
+            '@type' => 'Person',
+            'name' => $meta['pengajar']['nama'] ?? 'Nizar Suryadi, S.T.',
+            'url' => route('profil'),
+        ],
+        'hasPart' => collect($pertemuanList)->map(fn (array $item): array => [
+            '@type' => 'LearningResource',
+            'name' => 'Pertemuan '.$item['nomor'].': '.$item['judul'],
+            'description' => $item['ringkasan'],
+            'url' => route('pembelajaran.pertemuan', $item['id']),
+            'inLanguage' => 'id-ID',
+        ])->values()->all(),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($courseJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <div class="zl-home-dashboard py-4 py-lg-5">
@@ -28,7 +55,7 @@
                     </h1>
 
                     <p class="lead text-secondary mb-4">
-                        Tingkatkan literasi komputasional Anda melalui seni <strong>membaca program</strong>. Pelajari cara menelusuri eksekusi baris demi baris, memantau perubahan variabel dalam memori, dan memprediksi output program Python tanpa harus menghafal sintaksis rumit.
+                        Zarnizar Learning menyajikan <strong>materi belajar Python untuk siswa SMA/SMK</strong> dengan pendekatan <strong>membaca kode Python langkah demi langkah</strong>. Pelajari cara menelusuri eksekusi baris demi baris, memantau perubahan variabel dalam memori, dan memprediksi output program Python tanpa harus menghafal sintaksis rumit.
                     </p>
 
                     <!-- Guru Pengajar Card -->
@@ -82,6 +109,49 @@
                 </div>
             </div>
         </div>
+
+        <!-- PERTANYAAN YANG DIJAWAB (TOPIC HUB) -->
+        <section id="pertanyaan-yang-dijawab" class="zl-card p-4 p-md-5 mb-5 bg-white" aria-labelledby="pertanyaan-dijawab-heading">
+            <div class="mb-4">
+                <span class="zl-badge zl-badge-warning mb-2">Panduan Topik Python</span>
+                <h2 id="pertanyaan-dijawab-heading" class="fw-bold text-dark mb-1">Pertanyaan yang dijawab</h2>
+                <p class="text-secondary mb-0">Pilih topik inti berikut untuk langsung membuka panduan, visual tracer, dan latihan membaca kode Python langkah demi langkah.</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 border border-2 border-dark h-100">
+                        <h3 class="h6 fw-bold mb-1">
+                            <a href="{{ route('pembelajaran.pertemuan', 1) }}" class="text-primary text-decoration-underline">apa itu variabel Python</a>
+                        </h3>
+                        <p class="small text-secondary mb-0">Pelajari cara nilai disimpan, diubah di memori, dan ditampilkan dengan <code>print()</code> secara sekuensial pada Pertemuan 1.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 border border-2 border-dark h-100">
+                        <h3 class="h6 fw-bold mb-1">
+                            <a href="{{ route('pembelajaran.pertemuan', 2) }}" class="text-primary text-decoration-underline">cara membaca if-else Python</a>
+                        </h3>
+                        <p class="small text-secondary mb-0">Pahami evaluasi kondisi boolean, operator perbandingan, dan aturan indentasi blok <code>if</code>, <code>elif</code>, serta <code>else</code> pada Pertemuan 2.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 border border-2 border-dark h-100">
+                        <h3 class="h6 fw-bold mb-1">
+                            <a href="{{ route('pembelajaran.pertemuan', 3) }}" class="text-primary text-decoration-underline">cara membaca perulangan for Python</a>
+                        </h3>
+                        <p class="small text-secondary mb-0">Telusuri iterasi elemen list, perubahan akumulator per putaran, dan isi trace table pada Pertemuan 3.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 border border-2 border-dark h-100">
+                        <h3 class="h6 fw-bold mb-1">
+                            <a href="{{ route('pembelajaran.pertemuan', 4) }}" class="text-primary text-decoration-underline">latihan membaca kode Python</a>
+                        </h3>
+                        <p class="small text-secondary mb-0">Uji ketajaman logika pada kombinasi variabel, percabangan, list, dan loop di Pertemuan 4 sebelum mengerjakan <a href="{{ route('pembelajaran.asesmen') }}" class="fw-semibold">Asesmen Akhir</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- 4 PERTEMUAN MATERI SECTION -->
         <div id="materi-list" class="mb-5">

@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Zarnizar Learning — Belajar Membaca Kode Python')</title>
     <meta name="description" content="@yield('meta_description', 'Microsite pembelajaran interaktif Informatika Kelas XII SMA Negeri 4 Tasikmalaya: Membaca dan Memahami Kode Python (Code Reading & Logic Tracing).')">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:site_name" content="Zarnizar">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="@yield('title', 'Zarnizar Learning — Belajar Membaca Kode Python')">
+    <meta property="og:description" content="@yield('meta_description', 'Microsite pembelajaran interaktif Informatika Kelas XII SMA Negeri 4 Tasikmalaya: Membaca dan Memahami Kode Python (Code Reading & Logic Tracing).')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'Zarnizar Learning — Belajar Membaca Kode Python')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Microsite pembelajaran interaktif Informatika Kelas XII SMA Negeri 4 Tasikmalaya: Membaca dan Memahami Kode Python (Code Reading & Logic Tracing).')">
+    @stack('structured_data')
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('favicon.ico') }}">

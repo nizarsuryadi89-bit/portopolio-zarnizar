@@ -4,7 +4,46 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <x-marketing-head :title="($settings['sales_home_title'] ?? null) ?: 'Zarnizar — Media Pembelajaran Informatika & Inovasi Teknologi Pendidikan'" :description="($settings['sales_home_description'] ?? null) ?: 'Platform edukasi Informatika, koding Python interaktif dengan visual tracing, asesmen mandiri, dan karya inovasi pendidikan oleh Nizar Suryadi, S.T. (Guru SMAN 4 Tasikmalaya).'" :canonical="route('site.home', request()->integer('blog_page') > 1 ? ['blog_page' => request()->integer('blog_page')] : [])" :settings="$settings" :robots="$search !== null && $search !== '' ? 'noindex, follow' : 'index, follow'" />
+    <x-marketing-head :title="($settings['sales_home_title'] ?? null) ?: 'Zarnizar | Pembelajaran Informatika, Python & Solusi Digital Tasikmalaya'" :description="($settings['sales_home_description'] ?? null) ?: 'Media pembelajaran Informatika dan Python untuk siswa, dokumentasi inovasi SASTI, serta jasa pengembangan aplikasi web untuk sekolah dan UMKM di Tasikmalaya.'" :canonical="route('site.home', request()->integer('blog_page') > 1 ? ['blog_page' => request()->integer('blog_page')] : [])" :settings="$settings" :robots="$search !== null && $search !== '' ? 'noindex, follow' : 'index, follow'" />
+    @php
+        $homeJsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebSite',
+                    '@id' => route('site.home').'#website',
+                    'name' => 'Zarnizar',
+                    'url' => route('site.home'),
+                    'description' => 'Media pembelajaran Informatika dan Python untuk siswa, dokumentasi inovasi SASTI, serta jasa pengembangan aplikasi web untuk sekolah dan UMKM di Tasikmalaya.',
+                    'inLanguage' => 'id-ID',
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => route('site.home').'?search={search_term_string}',
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+                [
+                    '@type' => 'Person',
+                    '@id' => route('profil').'#person',
+                    'name' => $profile->name ?? 'Nizar Suryadi, S.T.',
+                    'alternateName' => 'Zarnizar',
+                    'url' => route('profil'),
+                    'jobTitle' => 'Guru Informatika & Pengembang Aplikasi Web',
+                    'worksFor' => [
+                        '@type' => 'EducationalOrganization',
+                        'name' => 'SMA Negeri 4 Tasikmalaya',
+                    ],
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'addressLocality' => 'Tasikmalaya',
+                        'addressRegion' => 'Jawa Barat',
+                        'addressCountry' => 'ID',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($homeJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @if(!empty($settings['favicon']))
         <link rel="icon" href="{{ Storage::url($settings['favicon']) }}">
     @endif
@@ -138,8 +177,7 @@
                         <p class="sales-footnote">Modul Pembelajaran Interaktif · Dokumentasi Karya · Catatan &amp; Artikel
                             Teknologi</p>
                         <div class="flex flex-wrap items-center gap-3 mt-6">
-                            <a href="{{ route('profil') }}" class="sales-text-link">Kenali Profil, Portofolio &amp; CV
-                                ({{ $profile->name ?? 'Nizar Suryadi, S.T.' }}) →</a>
+                            <a href="{{ route('profil') }}" class="sales-text-link">Profil {{ $profile->name ?? 'Nizar Suryadi, S.T.' }} →</a>
                             @if($profile && $profile->cv_file)
                                 <a href="{{ Storage::url($profile->cv_file) }}" target="_blank" rel="noopener noreferrer"
                                     class="bg-white text-black font-bold uppercase tracking-widest px-4 py-2 text-[10px] brutal-border brutal-shadow-hover transition inline-flex items-center">
@@ -184,6 +222,33 @@
         @endif
 
         @if($search === null || $search === '')
+            <!-- Positioning Summary Block -->
+            <section id="apa-itu-zarnizar" class="border-b-[3px] border-black bg-white py-10" aria-labelledby="apa-itu-zarnizar-heading">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-[#f4f4f0] brutal-border brutal-shadow p-6 md:p-8">
+                        <p class="text-xs font-black uppercase tracking-widest text-navy-blue mb-2">Ringkasan Platform</p>
+                        <h2 id="apa-itu-zarnizar-heading" class="text-2xl md:text-3xl font-black text-black mb-3">Apa itu Zarnizar?</h2>
+                        <p class="text-gray-800 text-base md:text-lg leading-relaxed max-w-4xl mb-5">
+                            <strong>Zarnizar</strong> adalah platform digital yang dikelola oleh <a href="{{ route('profil') }}" class="font-bold text-navy-blue underline">Profil Nizar Suryadi, S.T.</a> di Tasikmalaya dengan tiga fokus utama: menyediakan <a href="{{ route('pembelajaran.index') }}" class="font-bold text-navy-blue underline">media pembelajaran Informatika dan membaca kode Python</a> untuk siswa SMA/SMK, mendokumentasikan inovasi digitalisasi sekolah <a href="{{ route('gtk2026') }}" class="font-bold text-navy-blue underline">SASTI SMA Negeri 4 Tasikmalaya</a>, serta melayani <a href="{{ route('services') }}" class="font-bold text-navy-blue underline">jasa pengembangan aplikasi web dan sistem informasi</a> (termasuk <a href="{{ route('kulapos') }}" class="font-bold text-navy-blue underline">KulaPOS</a>) bagi sekolah dan UMKM.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div class="bg-white p-4 brutal-border">
+                                <h3 class="font-black text-navy-blue mb-1">1. Pembelajaran Informatika &amp; Python</h3>
+                                <p class="text-gray-700 mb-0">Kurikulum 4 pertemuan (8 JP) membaca kode Python langkah demi langkah lengkap dengan visual tracer dan asesmen.</p>
+                            </div>
+                            <div class="bg-white p-4 brutal-border">
+                                <h3 class="font-black text-navy-blue mb-1">2. Inovasi Pendidikan SASTI</h3>
+                                <p class="text-gray-700 mb-0">Dokumentasi ekosistem digital SMA Negeri 4 Tasikmalaya untuk administrasi, BK, pembelajaran, dan komunikasi orang tua.</p>
+                            </div>
+                            <div class="bg-white p-4 brutal-border">
+                                <h3 class="font-black text-navy-blue mb-1">3. Solusi Digital &amp; Aplikasi Web</h3>
+                                <p class="text-gray-700 mb-0">Pengembangan aplikasi web, ERP percetakan, sistem informasi sekolah, dan kasir Android offline KulaPOS di Tasikmalaya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Featured Learning & Innovation Section -->
             <section id="pembelajaran-unggulan" class="sales-section sales-white">
                 <div class="sales-shell">
