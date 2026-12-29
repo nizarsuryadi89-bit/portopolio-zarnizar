@@ -12,7 +12,7 @@
         'description' => 'Materi belajar Python untuk siswa SMA/SMK yang membahas cara membaca kode Python langkah demi langkah: variabel, percabangan if-else, list, perulangan for, dan latihan prediksi output.',
         'inLanguage' => 'id-ID',
         'educationalLevel' => 'SMA/SMK Kelas XII',
-        'url' => route('pembelajaran.index'),
+        'url' => route('pembelajaran.python.index'),
         'provider' => [
             '@type' => 'Person',
             'name' => $meta['pengajar']['nama'] ?? 'Nizar Suryadi, S.T.',

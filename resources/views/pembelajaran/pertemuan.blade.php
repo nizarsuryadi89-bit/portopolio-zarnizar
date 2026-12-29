@@ -18,7 +18,7 @@
                 'isPartOf' => [
                     '@type' => 'Course',
                     'name' => 'Kurikulum membaca kode Python',
-                    'url' => route('pembelajaran.index'),
+                    'url' => route('pembelajaran.python.index'),
                 ],
                 'author' => [
                     '@type' => 'Person',
@@ -39,7 +39,7 @@
                         '@type' => 'ListItem',
                         'position' => 2,
                         'name' => 'Kurikulum membaca kode Python',
-                        'item' => route('pembelajaran.index'),
+                        'item' => route('pembelajaran.python.index'),
                     ],
                     [
                         '@type' => 'ListItem',
@@ -63,7 +63,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.index') }}" class="text-decoration-none">Kurikulum membaca kode Python</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.python.index') }}" class="text-decoration-none">Kurikulum membaca kode Python</a></li>
                     <li class="breadcrumb-item active fw-bold" aria-current="page">Pertemuan {{ $pertemuan['nomor'] }}</li>
                 </ol>
             </nav>
@@ -548,7 +548,7 @@
         <!-- Bottom Navigation & Completion -->
         <div class="zl-card p-4 bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <a href="{{ route('pembelajaran.index') }}" class="btn btn-outline-dark border-2">
+                <a href="{{ route('pembelajaran.python.index') }}" class="btn btn-outline-dark border-2">
                     <i class="bi bi-journal-code"></i> Kurikulum membaca kode Python
                 </a>
             </div>

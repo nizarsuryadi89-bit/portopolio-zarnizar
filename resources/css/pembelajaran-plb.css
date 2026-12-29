@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Zarnizar Learning - Bab 6 Praktik Lintas Bidang (Semester Genap Kelas XII)
+   Mobile-First Scoped Styles (.plb-*)
+   ========================================================================== */
+
+.plb-timeline-item {
+    position: relative;
+    border-left: 4px solid var(--zl-border);
+    padding-left: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+
+.plb-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.plb-timeline-dot {
+    position: absolute;
+    left: -10px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--zl-border);
+    background: #ffffff;
+}
+
+.plb-timeline-item[data-status="efektif"] .plb-timeline-dot { background: #3b82f6; }
+.plb-timeline-item[data-status="ramadan"] .plb-timeline-dot { background: #10b981; }
+.plb-timeline-item[data-status="libur"] .plb-timeline-dot { background: #f59e0b; }
+.plb-timeline-item[data-status="ujian"] .plb-timeline-dot { background: #0f172a; }
+
+/* Session Split Cards (2 JP + 3 JP) */
+.plb-session-card {
+    border: 2px solid var(--zl-border);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+    overflow: hidden;
+    height: 100%;
+}
+
+.plb-session-header-a {
+    background: #dbeafe;
+    border-bottom: 2px solid var(--zl-border);
+    padding: 0.85rem 1.15rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.plb-session-header-b {
+    background: #d1fae5;
+    border-bottom: 2px solid var(--zl-border);
+    padding: 0.85rem 1.15rem;
+    font-weight: 700;
+    color: #065f46;
+}
+
+/* Mobile-First Tips Box */
+.plb-hp-tip {
+    background: #fffbeb;
+    border: 2px solid var(--zl-border);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+}
+
+/* Interactive Checklist */
+.plb-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.plb-check-item:hover {
+    border-color: var(--zl-primary);
+    background: #f8fafc;
+}
+
+.plb-check-item.plb-checked {
+    border-color: var(--zl-success);
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.plb-check-item input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    accent-color: var(--zl-success);
+    flex-shrink: 0;
+}
+
+/* Interactive Spreadsheet Simulator */
+.plb-sheet-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: #ffffff;
+}
+
+.plb-sheet-grid th {
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    padding: 0.5rem 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.plb-sheet-grid td {
+    border: 1px solid #cbd5e1;
+    padding: 0.45rem 0.65rem;
+    vertical-align: middle;
+}
+
+.plb-formula-bar {
+    background: #0f172a;
+    color: #34d399;
+    font-family: var(--zl-font-mono);
+    font-size: 0.82rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    border: 2px solid var(--zl-border);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Copyable Code / Prompt Box */
+.plb-copy-pre {
+    margin: 0;
+    padding: 1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: var(--zl-font-mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+}
+
+/* Subtema Tab Buttons */
+.plb-tab-btn {
+    border: 2px solid var(--zl-border);
+    background: #ffffff;
+    color: var(--zl-text);
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.plb-tab-btn.active {
+    background: var(--zl-primary);
+    color: #ffffff;
+    box-shadow: 3px 3px 0px 0px rgba(15, 23, 42, 1);
+}
+
+/* ATS CV Preview Sheet */
+.plb-cv-paper {
+    background: #ffffff;
+    color: #111827;
+    border: 2px solid var(--zl-border);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+    padding: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.45;
+    font-size: 0.92rem;
+}
+
+.plb-cv-paper h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+    color: #000000;
+}
+
+.plb-cv-section-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1.5px solid #111827;
+    padding-bottom: 0.2rem;
+    margin-top: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+/* LKPD Form Inputs */
+.plb-lkpd-input {
+    border: 1.5px solid #334155;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.plb-lkpd-input:focus {
+    border-color: var(--zl-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+/* Print Rules */
+@media print {
+    body.plb-print-cv-only .zl-app > *:not(main),
+    body.plb-print-cv-only .plb-cv-editor-col,
+    body.plb-print-cv-only .plb-email-section,
+    body.plb-print-cv-only .zl-no-print {
+        display: none !important;
+    }
+
+    body.plb-print-cv-only .plb-cv-preview-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    body.plb-print-cv-only .plb-cv-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 10.5pt !important;
+    }
+
+    .plb-lkpd-input,
+    textarea.plb-lkpd-input,
+    select.plb-lkpd-input {
+        border: 1px solid #475569 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+}

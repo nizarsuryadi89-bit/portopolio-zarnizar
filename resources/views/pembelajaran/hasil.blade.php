@@ -11,7 +11,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 zl-no-print">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.index') }}" class="text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.python.index') }}" class="text-decoration-none">Beranda</a></li>
                     <li class="breadcrumb-item active fw-bold" aria-current="page">Hasil Asesmen</li>
                 </ol>
             </nav>
@@ -192,7 +192,7 @@
 
             <!-- Bottom Actions -->
             <div class="zl-card p-4 bg-light d-flex flex-wrap justify-content-between align-items-center gap-3 zl-no-print">
-                <a href="{{ route('pembelajaran.index') }}" class="zl-btn zl-btn-outline">
+                <a href="{{ route('pembelajaran.python.index') }}" class="zl-btn zl-btn-outline">
                     <i class="bi bi-house-door"></i> Kembali ke Beranda Pembelajaran
                 </a>
 

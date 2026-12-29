@@ -19,6 +19,7 @@ use App\Http\Controllers\Gtk2026Controller;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PembelajaranController;
+use App\Http\Controllers\PembelajaranPlbController;
 use App\Http\Controllers\PostReactionController;
 use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\RaportXii6Controller;
@@ -210,14 +211,26 @@ Route::get('/raport-xii6', RaportXii6Controller::class)->name('raport.xii6');
 Route::get('/storage/{path}', PublicStorageController::class)->where('path', '.*')->name('storage.public');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
-// Microsite Pembelajaran Informatika Kelas XII (Belajar Membaca Kode Python)
+// Microsite Pembelajaran Informatika Kelas XII (Portal Menu, Modul Python & Bab 6 PLB Semester Genap)
 Route::prefix('pembelajaran')->group(function () {
     Route::get('/', [PembelajaranController::class, 'index'])->name('pembelajaran.index');
+    Route::get('/python', [PembelajaranController::class, 'python'])->name('pembelajaran.python.index');
     Route::get('/pertemuan/{id}', [PembelajaranController::class, 'pertemuan'])
         ->whereNumber('id')
         ->name('pembelajaran.pertemuan');
     Route::get('/asesmen', [PembelajaranController::class, 'asesmen'])->name('pembelajaran.asesmen');
     Route::get('/hasil', [PembelajaranController::class, 'hasil'])->name('pembelajaran.hasil');
+
+    Route::prefix('plb')->name('pembelajaran.plb.')->group(function () {
+        Route::get('/', [PembelajaranPlbController::class, 'index'])->name('index');
+        Route::get('/minggu/{id}', [PembelajaranPlbController::class, 'minggu'])
+            ->whereNumber('id')
+            ->name('minggu');
+        Route::get('/lkpd', [PembelajaranPlbController::class, 'lkpd'])->name('lkpd');
+        Route::get('/cv-builder', [PembelajaranPlbController::class, 'cvBuilder'])->name('cv');
+        Route::get('/asesmen', [PembelajaranPlbController::class, 'asesmen'])->name('asesmen');
+        Route::get('/hasil', [PembelajaranPlbController::class, 'hasil'])->name('hasil');
+    });
 });
 
 Auth::routes([

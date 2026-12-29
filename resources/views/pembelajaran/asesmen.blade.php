@@ -11,12 +11,12 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.index') }}" class="text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('pembelajaran.python.index') }}" class="text-decoration-none">Beranda</a></li>
                     <li class="breadcrumb-item active fw-bold" aria-current="page">Asesmen Akhir</li>
                 </ol>
             </nav>
 
-            <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-outline-dark border-2">
+            <a href="{{ route('pembelajaran.python.index') }}" class="btn btn-sm btn-outline-dark border-2">
                 <i class="bi bi-x-circle"></i> Batal & Kembali
             </a>
         </div>

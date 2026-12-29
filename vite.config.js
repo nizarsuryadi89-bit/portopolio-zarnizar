@@ -14,6 +14,8 @@ export default defineConfig({
                 'resources/js/gtk2026.js',
                 'resources/css/pembelajaran.css',
                 'resources/js/pembelajaran.js',
+                'resources/css/pembelajaran-plb.css',
+                'resources/js/pembelajaran-plb.js',
             ],
             refresh: true,
         }),

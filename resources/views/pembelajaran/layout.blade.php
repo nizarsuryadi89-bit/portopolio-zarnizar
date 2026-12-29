@@ -89,7 +89,11 @@
 
                 <!-- Nav Links -->
                 <nav class="d-flex align-items-center flex-wrap gap-2">
-                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm {{ request()->routeIs('pembelajaran.index') ? 'btn-primary text-white border-2 border-dark shadow-sm fw-bold' : 'btn-outline-dark border-2' }}">
+                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-outline-secondary border-2 fw-semibold">
+                        <i class="bi bi-grid-1x2"></i> Menu Modul
+                    </a>
+
+                    <a href="{{ route('pembelajaran.python.index') }}" class="btn btn-sm {{ request()->routeIs('pembelajaran.python.index') ? 'btn-primary text-white border-2 border-dark shadow-sm fw-bold' : 'btn-outline-dark border-2' }}">
                         <i class="bi bi-house-door"></i> Beranda
                     </a>
 
@@ -116,6 +120,10 @@
                     </a>
 
                     <div class="vr mx-1 d-none d-md-block"></div>
+
+                    <a href="{{ route('pembelajaran.plb.index') }}" class="btn btn-sm btn-success text-white border border-2 border-dark fw-semibold shadow-sm">
+                        <i class="bi bi-kanban"></i> PLB Sem. Genap
+                    </a>
 
                     <a href="{{ url('/') }}" class="btn btn-sm btn-light border border-2 border-dark text-secondary fw-semibold">
                         <i class="bi bi-arrow-left"></i> zarnizar.com
@@ -148,7 +156,8 @@
                 </div>
                 <div class="col-md-6 text-md-end">
                     <div class="d-flex justify-content-md-end gap-2 mb-2">
-                        <a href="{{ route('pembelajaran.index') }}" class="badge text-bg-light border text-decoration-none">Beranda</a>
+                        <a href="{{ route('pembelajaran.index') }}" class="badge text-bg-secondary text-decoration-none">Menu Modul</a>
+                        <a href="{{ route('pembelajaran.python.index') }}" class="badge text-bg-light border text-decoration-none">Beranda Python</a>
                         <a href="{{ route('pembelajaran.asesmen') }}" class="badge text-bg-light border text-decoration-none">Asesmen Akhir</a>
                         <a href="{{ route('pembelajaran.hasil') }}" class="badge text-bg-light border text-decoration-none">Hasil Belajar</a>
                         <a href="{{ url('/') }}" class="badge text-bg-primary text-decoration-none">Website Utama</a>

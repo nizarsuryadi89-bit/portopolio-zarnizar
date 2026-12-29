@@ -1,7 +1,22 @@
 <?php
 
-test('pembelajaran home renders cleanly without authentication', function (): void {
+test('pembelajaran portal hub renders module menu for students to choose', function (): void {
     $response = $this->get(route('pembelajaran.index'))
+        ->assertOk()
+        ->assertSeeText('Zarnizar Learning')
+        ->assertSeeText('Nizar Suryadi, S.T.')
+        ->assertSeeText('SMA Negeri 4 Tasikmalaya')
+        ->assertSeeText('Pilih Materi Pembelajaran Anda')
+        ->assertSeeText('Bab 6 Praktik Lintas Bidang: UMKM & Kesiapan Pasca-SMA')
+        ->assertSeeText('Belajar Memahami Kode Python (Code Reading)')
+        ->assertSee(route('pembelajaran.plb.index'), false)
+        ->assertSee(route('pembelajaran.python.index'), false);
+
+    expect($response->getContent())->toContain('zl-portal-hub');
+});
+
+test('pembelajaran python home renders cleanly without authentication', function (): void {
+    $response = $this->get(route('pembelajaran.python.index'))
         ->assertOk()
         ->assertSeeText('Zarnizar Learning')
         ->assertSeeText('Nizar Suryadi, S.T.')
@@ -19,6 +34,7 @@ test('pembelajaran home renders cleanly without authentication', function (): vo
 
 test('pembelajaran trailing slash URLs work seamlessly', function (): void {
     $this->get('/pembelajaran/')->assertOk()->assertSeeText('Zarnizar Learning');
+    $this->get('/pembelajaran/python/')->assertOk()->assertSeeText('Kode Python');
     $this->get('/pembelajaran/pertemuan/1/')->assertOk()->assertSeeText('Dasar & Variabel Python');
     $this->get('/pembelajaran/asesmen/')->assertOk()->assertSeeText('Asesmen Akhir');
     $this->get('/pembelajaran/hasil/')->assertOk()->assertSeeText('Hasil Asesmen');

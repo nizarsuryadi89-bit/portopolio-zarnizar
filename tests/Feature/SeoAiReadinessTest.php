@@ -17,6 +17,11 @@ test('homepage clarifies entity positioning, summary block, profile link, and JS
 test('python learning hub and lessons expose natural topic anchors, OG tags, and JSON-LD', function (): void {
     $this->get(route('pembelajaran.index'))
         ->assertOk()
+        ->assertSeeText('Pilih Materi Pembelajaran Anda')
+        ->assertSee('property="og:title"', false);
+
+    $this->get(route('pembelajaran.python.index'))
+        ->assertOk()
         ->assertSeeText('materi belajar Python untuk siswa SMA/SMK')
         ->assertSeeText('membaca kode Python langkah demi langkah')
         ->assertSeeText('Pertanyaan yang dijawab')

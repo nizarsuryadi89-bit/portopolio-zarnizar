@@ -9,7 +9,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-ClQ6TRcb.css",
+    "file": "assets/app-4nl3ZLy2.css",
     "name": "app",
     "names": [
       "app.css"
@@ -24,6 +24,15 @@
       "gtk2026.css"
     ],
     "src": "resources/css/gtk2026.css",
+    "isEntry": true
+  },
+  "resources/css/pembelajaran-plb.css": {
+    "file": "assets/pembelajaran-plb-BAFUKMDz.css",
+    "name": "pembelajaran-plb",
+    "names": [
+      "pembelajaran-plb.css"
+    ],
+    "src": "resources/css/pembelajaran-plb.css",
     "isEntry": true
   },
   "resources/css/pembelajaran.css": {
@@ -45,6 +54,12 @@
     "file": "assets/gtk2026-awV1haj2.js",
     "name": "gtk2026",
     "src": "resources/js/gtk2026.js",
+    "isEntry": true
+  },
+  "resources/js/pembelajaran-plb.js": {
+    "file": "assets/pembelajaran-plb-P3NYOUr7.js",
+    "name": "pembelajaran-plb",
+    "src": "resources/js/pembelajaran-plb.js",
     "isEntry": true
   },
   "resources/js/pembelajaran.js": {
