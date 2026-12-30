@@ -1,259 +1,305 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    
-    <x-marketing-head 
-        :title="$post->title . ' | Zarnizar'" 
-        :description="Str::limit(preg_replace('/\s+/', ' ', strip_tags($post->content)), 160)" 
-        :canonical="url()->current()" 
-        :settings="$settings" 
-        :image="$post->image ? url(Storage::url($post->image)) : null" 
+
+    <x-marketing-head
+        :title="$post->title.' | Zarnizar'"
+        :description="Str::limit(preg_replace('/\s+/', ' ', strip_tags($post->content)), 160)"
+        :canonical="url()->current()"
+        :settings="$settings"
+        :image="$post->image ? url(Storage::url($post->image)) : null"
     />
-    
+
+    @php
+        $publishedAt = \Carbon\Carbon::parse($post->published_at ?? $post->created_at);
+        $wordCount = str_word_count(strip_tags($post->content));
+        $readingTime = max(1, (int) ceil($wordCount / 200));
+        $shareUrl = url()->current();
+        $shareText = rawurlencode($post->title.' — '.$shareUrl);
+        $userReaction = session()->get('post_reaction_'.$post->id);
+        $articleJsonLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'headline' => $post->title,
+            'description' => Str::limit(preg_replace('/\s+/', ' ', strip_tags($post->content)), 160),
+            'datePublished' => $publishedAt->toIso8601String(),
+            'dateModified' => \Carbon\Carbon::parse($post->updated_at ?? $publishedAt)->toIso8601String(),
+            'inLanguage' => 'id-ID',
+            'mainEntityOfPage' => url()->current(),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $profile->name ?? 'Nizar Suryadi, S.T.',
+                'url' => route('profil'),
+            ],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => 'Zarnizar',
+                'url' => route('site.home'),
+            ],
+        ];
+        if ($post->image) {
+            $articleJsonLd['image'] = url(Storage::url($post->image));
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode($articleJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+
     @if(!empty($settings['favicon']))
         <link rel="icon" href="{{ Storage::url($settings['favicon']) }}">
     @else
         <link rel="icon" href="{{ asset('favicon.ico') }}">
     @endif
 
-    <!-- Fonts: Space Grotesk & JetBrains Mono -->
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono (identik dengan Beranda) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Bootstrap 5 CSS Grid / Utilities -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Styles / Scoped Styles matching Zarnizar Learning -->
+    <!-- Styles / Scripts (Precision Modern Tech Design System) -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/pembelajaran.css'])
-    @else
-        <link rel="stylesheet" href="{{ asset('build/assets/pembelajaran.css') }}">
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
-    
+
     <style>
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-
-        code, pre, .font-mono {
-            font-family: 'JetBrains Mono', monospace !important;
-        }
-
-        /* Reading Typography Optimized for Mobile & Desktop */
-        .zl-article-content {
-            font-size: 1.0625rem;
+        /* Editorial Reading Typography — Light & Dark Mode Native */
+        .zn-article-content {
+            font-size: 1.03125rem;
             line-height: 1.85;
-            color: #1e293b;
+            color: var(--zn-text);
             word-break: break-word;
-            text-align: justify;
-            text-justify: inter-word;
+            text-align: left;
         }
 
         @media (min-width: 768px) {
-            .zl-article-content {
-                font-size: 1.125rem;
+            .zn-article-content {
+                font-size: 1.09375rem;
                 line-height: 1.9;
+                text-align: justify;
+                text-justify: inter-word;
             }
         }
 
-        .zl-article-content::after {
+        .zn-article-content::after {
             content: "";
             display: table;
             clear: both;
         }
 
-        .zl-article-content p,
-        .zl-article-content div:not(.image):not(.raw-html-embed),
-        .zl-article-content li {
-            margin-bottom: 1.5rem;
-            color: #1e293b;
-            text-align: justify;
-            text-justify: inter-word;
+        .zn-article-content p,
+        .zn-article-content div:not(.image):not(.raw-html-embed),
+        .zn-article-content li {
+            margin-bottom: 1.35rem;
+            color: var(--zn-muted);
         }
 
-        .zl-article-content strong,
-        .zl-article-content b {
+        .zn-article-content strong,
+        .zn-article-content b {
             font-weight: 700;
-            color: #0f172a;
+            color: var(--zn-text);
         }
 
-        .zl-article-content a {
-            color: #1e3a8a;
+        .zn-article-content a {
+            color: var(--zn-accent);
             font-weight: 600;
             text-decoration: underline;
-            text-underline-offset: 3px;
-            transition: color 0.15s ease;
+            text-underline-offset: 4px;
+            transition: opacity 0.15s ease;
         }
 
-        .zl-article-content a:hover {
-            color: #3b82f6;
+        .zn-article-content a:hover {
+            opacity: 0.8;
         }
 
-        .zl-article-content h1,
-        .zl-article-content h2,
-        .zl-article-content h3,
-        .zl-article-content h4,
-        .zl-article-content h5,
-        .zl-article-content h6 {
+        .zn-article-content h1,
+        .zn-article-content h2,
+        .zn-article-content h3,
+        .zn-article-content h4,
+        .zn-article-content h5,
+        .zn-article-content h6 {
             text-align: left;
+            color: var(--zn-text);
+            letter-spacing: -0.02em;
         }
 
-        .zl-article-content h2 {
-            font-size: 1.5rem;
+        .zn-article-content h2 {
+            font-size: 1.45rem;
             font-weight: 700;
-            color: #0f172a;
-            margin-top: 2.75rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #0f172a;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid var(--zn-border);
             line-height: 1.35;
         }
 
         @media (min-width: 768px) {
-            .zl-article-content h2 {
-                font-size: 1.75rem;
+            .zn-article-content h2 {
+                font-size: 1.65rem;
             }
         }
 
-        .zl-article-content h3 {
-            font-size: 1.25rem;
+        .zn-article-content h3 {
+            font-size: 1.2rem;
             font-weight: 700;
-            color: #1e3a8a;
-            margin-top: 2.25rem;
-            margin-bottom: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
             line-height: 1.4;
         }
 
         @media (min-width: 768px) {
-            .zl-article-content h3 {
-                font-size: 1.4rem;
+            .zn-article-content h3 {
+                font-size: 1.35rem;
             }
         }
 
-        .zl-article-content h4 {
-            font-size: 1.1rem;
+        .zn-article-content h4 {
+            font-size: 1.05rem;
             font-weight: 700;
-            color: #0f172a;
-            margin-top: 1.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .zl-article-content ul {
-            list-style-type: square;
-            padding-left: 1.75rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .zl-article-content ol {
-            list-style-type: decimal;
-            padding-left: 1.75rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .zl-article-content li {
+            color: var(--zn-accent);
+            margin-top: 1.5rem;
             margin-bottom: 0.65rem;
+        }
+
+        .zn-article-content ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .zn-article-content ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .zn-article-content li {
+            margin-bottom: 0.55rem;
             line-height: 1.75;
         }
 
-        .zl-article-content blockquote {
-            text-align: justify;
-            text-justify: inter-word;
-            border-left: 5px solid #1e3a8a;
-            background-color: #f8fafc;
-            border-top: 2px solid #0f172a;
-            border-right: 2px solid #0f172a;
-            border-bottom: 2px solid #0f172a;
-            border-radius: 8px;
-            box-shadow: 3px 3px 0px 0px rgba(15, 23, 42, 1);
-            padding: 1.25rem 1.5rem;
-            margin: 2rem 0;
+        .zn-article-content li::marker {
+            color: var(--zn-accent);
+        }
+
+        .zn-article-content blockquote {
+            text-align: left;
+            border-left: 3px solid var(--zn-accent);
+            background-color: var(--zn-surface-subtle);
+            border-top: 1px solid var(--zn-border);
+            border-right: 1px solid var(--zn-border);
+            border-bottom: 1px solid var(--zn-border);
+            border-radius: 0 12px 12px 0;
+            padding: 1.15rem 1.35rem;
+            margin: 1.85rem 0;
             font-style: italic;
-            font-weight: 500;
-            color: #334155;
+            color: var(--zn-text);
         }
 
-        .zl-article-content hr {
+        .zn-article-content blockquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        .zn-article-content hr {
             border: 0;
-            border-top: 2px dashed #94a3b8;
-            margin: 2.5rem 0;
+            border-top: 1px solid var(--zn-border);
+            margin: 2.25rem 0;
         }
 
-        .zl-article-content pre {
-            background-color: #0f172a;
-            color: #f8fafc;
-            padding: 1.25rem;
-            border: 2px solid #0f172a;
-            border-radius: 8px;
-            box-shadow: 3px 3px 0px 0px rgba(15, 23, 42, 1);
-            margin: 2rem 0;
+        .zn-article-content pre {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            padding: 1.25rem 1.35rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            margin: 1.75rem 0;
             overflow-x: auto;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            line-height: 1.6;
+            font-family: var(--zn-font-mono);
+            font-size: 0.875rem;
+            line-height: 1.65;
         }
 
-        .zl-article-content code {
-            font-family: 'JetBrains Mono', monospace;
-            background-color: #e2e8f0;
-            color: #0f172a;
-            padding: 0.2rem 0.4rem;
-            font-size: 0.875em;
-            border-radius: 4px;
+        .zn-article-content code {
+            font-family: var(--zn-font-mono);
+            background-color: var(--zn-surface-subtle);
+            border: 1px solid var(--zn-border);
+            color: var(--zn-text);
+            padding: 0.15rem 0.42rem;
+            font-size: 0.86em;
+            border-radius: 6px;
         }
 
-        .zl-article-content pre code {
+        .zn-article-content pre code {
             background-color: transparent;
-            padding: 0;
             border: none;
+            padding: 0;
             color: inherit;
             font-size: inherit;
         }
 
-        /* Responsive Article Images (No float crush on mobile) */
-        .zl-article-content figure.image {
+        .zn-article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.75rem 0;
+            font-size: 0.92rem;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .zn-article-content th,
+        .zn-article-content td {
+            border: 1px solid var(--zn-border);
+            padding: 0.65rem 0.85rem;
+            text-align: left;
+            color: var(--zn-muted);
+        }
+
+        .zn-article-content th {
+            background-color: var(--zn-surface-subtle);
+            color: var(--zn-text);
+            font-weight: 700;
+        }
+
+        /* Responsive CKEditor Images */
+        .zn-article-content figure.image {
             margin: 2rem auto;
             max-width: 100%;
             display: table;
             text-align: center;
         }
 
-        .zl-article-content figure.image img,
-        .zl-article-content img {
-            width: 100%;
+        .zn-article-content figure.image img,
+        .zn-article-content img {
+            max-width: 100%;
             height: auto;
-            border: 2px solid #0f172a;
-            border-radius: 8px;
-            box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+            border: 1px solid var(--zn-border);
+            border-radius: 12px;
+            box-shadow: var(--zn-shadow-sm);
             display: block;
             margin: 0 auto;
         }
 
-        .zl-article-content figure.image figcaption {
-            margin-top: 0.75rem;
-            font-size: 0.85rem;
-            color: #64748b;
+        .zn-article-content figure.image figcaption {
+            margin-top: 0.7rem;
+            font-size: 0.82rem;
+            color: var(--zn-subtle);
             font-style: italic;
             text-align: center;
         }
 
         @media (min-width: 768px) {
-            .zl-article-content figure.image.image-style-side,
-            .zl-article-content figure.image.image-style-align-right {
+            .zn-article-content figure.image.image-style-side,
+            .zn-article-content figure.image.image-style-align-right {
                 float: right;
                 margin: 0.5rem 0 1.5rem 1.75rem;
                 max-width: 46%;
             }
 
-            .zl-article-content figure.image.image-style-align-left {
+            .zn-article-content figure.image.image-style-align-left {
                 float: left;
                 margin: 0.5rem 1.75rem 1.5rem 0;
                 max-width: 46%;
@@ -261,511 +307,514 @@
         }
 
         @media (max-width: 767px) {
-            .zl-article-content figure.image.image-style-side,
-            .zl-article-content figure.image.image-style-align-right,
-            .zl-article-content figure.image.image-style-align-left {
+            .zn-article-content figure.image.image-style-side,
+            .zn-article-content figure.image.image-style-align-right,
+            .zn-article-content figure.image.image-style-align-left {
                 float: none !important;
                 margin: 1.5rem auto !important;
                 max-width: 100% !important;
             }
         }
 
-        /* Line clamp utility */
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        /* Reaction Buttons */
+        .zn-react-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--zn-border-strong);
+            background-color: var(--zn-surface);
+            color: var(--zn-text);
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
 
-        /* Precision Tech Refinement & Dark Reading Mode for Blog */
-        .zl-card {
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 14px !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+        .zn-react-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--zn-accent);
         }
 
-        .zl-navbar {
-            border-bottom: 1px solid #e2e8f0 !important;
-            background: rgba(255, 255, 255, 0.9) !important;
-            backdrop-filter: blur(12px);
+        .zn-react-btn.is-like-active {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
         }
 
-        .zn-blog-theme-btn {
+        .zn-react-btn.is-dislike-active {
+            background-color: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .zn-react-count {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #0f172a;
-            cursor: pointer;
+            min-width: 24px;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-family: var(--zn-font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: var(--zn-surface-subtle);
+            color: var(--zn-text);
+            border: 1px solid var(--zn-border);
         }
 
-        html[data-theme="dark"] body,
-        html[data-theme="dark"] .zl-app {
-            background-color: #090d16 !important;
-            color: #f8fafc !important;
+        .zn-react-btn.is-like-active .zn-react-count {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: transparent;
         }
 
-        html[data-theme="dark"] .zl-navbar,
-        html[data-theme="dark"] footer.bg-white {
-            background: rgba(9, 13, 22, 0.92) !important;
-            border-color: rgba(255, 255, 255, 0.1) !important;
-            color: #f8fafc !important;
+        .zn-react-btn.is-dislike-active .zn-react-count {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: transparent;
         }
 
-        html[data-theme="dark"] .zl-card,
-        html[data-theme="dark"] .bg-white {
-            background-color: #111827 !important;
-            border-color: rgba(255, 255, 255, 0.1) !important;
-            color: #f8fafc !important;
-        }
-
-        html[data-theme="dark"] .bg-light {
-            background-color: #0f172a !important;
-            border-color: rgba(255, 255, 255, 0.1) !important;
-            color: #e2e8f0 !important;
-        }
-
-        html[data-theme="dark"] .text-dark,
-        html[data-theme="dark"] .zl-article-content strong,
-        html[data-theme="dark"] .zl-article-content b,
-        html[data-theme="dark"] .zl-article-content h1,
-        html[data-theme="dark"] .zl-article-content h2,
-        html[data-theme="dark"] .zl-article-content h3 {
-            color: #f8fafc !important;
-        }
-
-        html[data-theme="dark"] .zl-article-content,
-        html[data-theme="dark"] .zl-article-content p,
-        html[data-theme="dark"] .zl-article-content div:not(.image):not(.raw-html-embed),
-        html[data-theme="dark"] .zl-article-content li,
-        html[data-theme="dark"] .text-secondary,
-        html[data-theme="dark"] .text-muted {
-            color: #cbd5e1 !important;
-        }
-
-        html[data-theme="dark"] .zl-article-content a {
-            color: #60a5fa !important;
-        }
-
-        html[data-theme="dark"] .btn-outline-dark {
-            color: #e2e8f0 !important;
-            border-color: rgba(255, 255, 255, 0.22) !important;
-        }
-
-        html[data-theme="dark"] .zn-blog-theme-btn {
-            background: #111827;
-            border-color: rgba(255, 255, 255, 0.2);
+        /* Lightweight Copy Toast */
+        .zn-toast {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 80;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.05rem;
+            border-radius: 12px;
+            background-color: #0f172a;
             color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .zn-toast.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
         }
     </style>
 </head>
-<body class="zl-app">
 
-    <!-- Main Navigation Bar (General Site Header) -->
-    <header class="zl-navbar zl-no-print">
-        <div class="container py-3" style="max-width: 960px;">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <!-- Brand -->
-                <a href="{{ route('site.home') }}" class="d-flex align-items-center text-decoration-none text-dark">
-                    <span class="fw-bold fs-4 text-dark" style="letter-spacing: -0.02em;">
-                        Z<span class="text-secondary">/</span> ZARNIZAR<span class="text-primary">.</span>
-                    </span>
-                </a>
+<body class="zn-body zn-page antialiased flex flex-col min-h-screen">
 
-                <!-- Nav Links -->
-                <nav class="d-flex align-items-center flex-wrap gap-2">
-                    <a href="{{ route('site.home') }}" class="btn btn-sm btn-outline-dark">
-                        <i class="bi bi-house-door"></i> Beranda
-                    </a>
-                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-outline-dark">
-                        <i class="bi bi-mortarboard"></i> Pembelajaran
-                    </a>
-                    <a href="{{ route('site.home') }}#portfolio" class="btn btn-sm btn-outline-dark d-none d-md-inline-flex">
-                        <i class="bi bi-grid-fill"></i> Karya Inovasi
-                    </a>
-                    <a href="{{ route('site.home') }}#blog" class="btn btn-sm btn-primary text-white fw-semibold">
-                        <i class="bi bi-journal-text"></i> Artikel
-                    </a>
-                    <a href="{{ route('profil') }}" class="btn btn-sm btn-outline-dark d-none d-sm-inline-flex">
-                        <i class="bi bi-person"></i> Profil
-                    </a>
-                    <button type="button" data-theme-toggle class="zn-blog-theme-btn" aria-label="Ganti mode terang atau gelap" aria-pressed="false" title="Ganti tema">
-                        <span class="zn-icon-moon" aria-hidden="true"><i class="bi bi-moon"></i></span>
-                        <span class="zn-icon-sun" style="display: none;" aria-hidden="true"><i class="bi bi-sun"></i></span>
-                    </button>
-                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-primary text-white fw-semibold">
-                        Mulai Belajar <i class="bi bi-arrow-right"></i>
-                    </a>
-                </nav>
-            </div>
-        </div>
-    </header>
+    <a href="#main-content" class="sales-skip-link">Langsung ke artikel</a>
+    <x-sales-navigation />
 
-    <!-- Page Content Container -->
-    <main class="flex-grow-1 py-4 py-lg-5">
-        <div class="container" style="max-width: 960px;">
+    <main id="main-content" class="flex-1">
+        <!-- EDITORIAL HEADER BAND (Precision Technical Grid, matching Homepage Hero) -->
+        <header class="zn-tech-grid py-10 lg:py-14" style="background-color: var(--zn-surface); border-bottom: 1px solid var(--zn-border);">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
-            <!-- Breadcrumb & Top Action Navigation -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a href="{{ route('site.home') }}" class="text-decoration-none text-secondary">Beranda</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('site.home') }}#blog" class="text-decoration-none text-secondary">Artikel</a></li>
+                <!-- Breadcrumb & Compact Quick Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+                    <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-xs sm:text-sm zn-font-mono">
+                        <a href="{{ route('site.home') }}" class="no-underline transition" style="color: var(--zn-muted);">Beranda</a>
+                        <span style="color: var(--zn-subtle);">/</span>
+                        <a href="{{ route('site.home') }}#blog" class="no-underline transition" style="color: var(--zn-muted);">Artikel</a>
                         @if($post->category)
-                            <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">{{ $post->category->name }}</li>
+                            <span style="color: var(--zn-subtle);">/</span>
+                            <span class="font-semibold" style="color: var(--zn-text);">{{ $post->category->name }}</span>
                         @endif
-                    </ol>
-                </nav>
+                    </nav>
 
-                <div class="d-flex align-items-center gap-2">
-                    @if($prevPost)
-                        <a href="{{ route('blog.show', $prevPost->slug) }}" class="btn btn-sm btn-outline-dark border-2" title="{{ $prevPost->title }}">
-                            <i class="bi bi-chevron-left"></i> <span class="d-none d-sm-inline">Sebelumnya</span>
+                    <div class="flex items-center gap-2">
+                        @if($prevPost)
+                            <a href="{{ route('blog.show', $prevPost->slug) }}" class="zn-btn zn-btn-outline !py-1.5 !px-3 text-xs" title="{{ $prevPost->title }}">
+                                <i class="bi bi-chevron-left"></i>
+                                <span class="hidden sm:inline">Sebelumnya</span>
+                            </a>
+                        @endif
+
+                        <a href="{{ route('site.home') }}#blog" class="zn-btn zn-btn-outline !py-1.5 !px-3 text-xs">
+                            <i class="bi bi-arrow-left"></i>
+                            <span>Semua Artikel</span>
                         </a>
-                    @endif
 
-                    <a href="{{ route('site.home') }}#blog" class="btn btn-sm btn-outline-dark border-2">
-                        <i class="bi bi-arrow-left"></i> Semua Artikel
-                    </a>
-
-                    @if($nextPost)
-                        <a href="{{ route('blog.show', $nextPost->slug) }}" class="btn btn-sm btn-primary border-2 border-dark text-white shadow-sm" title="{{ $nextPost->title }}">
-                            <span class="d-none d-sm-inline">Selanjutnya</span> <i class="bi bi-chevron-right"></i>
-                        </a>
-                    @endif
+                        @if($nextPost)
+                            <a href="{{ route('blog.show', $nextPost->slug) }}" class="zn-btn zn-btn-primary !py-1.5 !px-3 text-xs" title="{{ $nextPost->title }}">
+                                <span class="hidden sm:inline">Selanjutnya</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        @endif
+                    </div>
                 </div>
-            </div>
 
-            <!-- Article Header Card -->
-            <article class="zl-card p-4 p-md-5 mb-4 bg-white">
-                
-                <!-- Category, Date, Read Time Badges -->
-                <div class="d-flex flex-wrap items-center gap-2 mb-3">
+                <!-- Metadata Pills -->
+                <div class="flex flex-wrap items-center gap-2 mb-5">
                     @if($post->category)
-                        <span class="zl-badge zl-badge-primary">
-                            <i class="bi bi-tag-fill me-1"></i> {{ $post->category->name }}
+                        <span class="zn-pill">
+                            <i class="bi bi-tag-fill text-[11px]" aria-hidden="true"></i>
+                            {{ strtoupper($post->category->name) }}
                         </span>
                     @endif
-                    <span class="zl-badge zl-badge-dark">
-                        <i class="bi bi-calendar3 me-1"></i> {{ \Carbon\Carbon::parse($post->published_at ?? $post->created_at)->translatedFormat('d F Y') }}
+                    <span class="zn-pill-neutral">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+                        {{ $publishedAt->translatedFormat('d F Y') }}
                     </span>
-                    @php
-                        $wordCount = str_word_count(strip_tags($post->content));
-                        $readingTime = max(1, (int) ceil($wordCount / 200));
-                    @endphp
-                    <span class="zl-badge zl-badge-warning">
-                        <i class="bi bi-clock me-1"></i> ~{{ $readingTime }} mnt baca
+                    <span class="zn-pill-neutral">
+                        <i class="bi bi-clock" aria-hidden="true"></i>
+                        ~{{ $readingTime }} mnt baca
                     </span>
-                    <span class="zl-badge bg-light text-dark border border-dark">
-                        <i class="bi bi-eye me-1"></i> {{ number_format($post->views) }} views
+                    <span class="zn-pill-neutral">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                        {{ number_format($post->views) }} views
                     </span>
-                    <span class="zl-badge bg-light text-dark border border-dark">
-                        <i class="bi bi-hand-thumbs-up me-1 text-success"></i> <span id="header-likes-count">{{ number_format($post->likes) }}</span> suka
+                    <span class="zn-pill-neutral">
+                        <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                        <span id="header-likes-count">{{ number_format($post->likes) }}</span> suka
                     </span>
                 </div>
 
                 <!-- Main Title -->
-                <h1 class="h2 fw-bold text-dark mb-3 lh-sm" style="letter-spacing: -0.02em;">
+                <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.15] mb-6" style="color: var(--zn-text);">
                     {{ $post->title }}
                 </h1>
 
                 <!-- Author & Share Action Bar -->
-                <div class="p-3 bg-light rounded-3 border border-2 border-secondary-subtle d-flex align-items-center justify-content-between flex-wrap gap-3 mt-4">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 44px; height: 44px; font-size: 1rem; border: 2px solid #0f172a;">
+                <div class="p-4 rounded-xl flex flex-wrap items-center justify-between gap-4" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm zn-font-mono shrink-0" style="background-color: var(--zn-accent); color: #ffffff;">
                             NS
                         </div>
                         <div>
-                            <div class="fw-bold text-dark lh-1 mb-1">{{ $profile->name ?? 'Nizar Suryadi, S.T.' }}</div>
-                            <div class="text-secondary small">Pendidik &bull; Praktisi Teknologi Digital</div>
+                            <div class="font-bold text-sm sm:text-base leading-tight" style="color: var(--zn-text);">
+                                {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
+                            </div>
+                            <div class="text-xs sm:text-sm" style="color: var(--zn-muted);">
+                                Pendidik &bull; Praktisi Teknologi Digital
+                            </div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        @php
-                            $shareUrl = url()->current();
-                            $shareText = rawurlencode($post->title . ' — ' . $shareUrl);
-                        @endphp
-                        <a href="https://api.whatsapp.com/send?text={{ $shareText }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success border-2 border-dark shadow-sm">
-                            <i class="bi bi-whatsapp"></i> Bagikan
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://api.whatsapp.com/send?text={{ $shareText }}" target="_blank" rel="noopener noreferrer"
+                            class="zn-btn !py-2 !px-3.5 text-xs"
+                            style="background-color: #16a34a; border: 1px solid #16a34a; color: #ffffff;">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>Bagikan</span>
                         </a>
-                        <button type="button" onclick="copyCurrentUrl()" class="btn btn-sm btn-outline-dark border-2">
-                            <i class="bi bi-link-45deg"></i> <span id="copy-btn-text">Salin Link</span>
+                        <button type="button" onclick="copyCurrentUrl()" class="zn-btn zn-btn-outline !py-2 !px-3.5 text-xs">
+                            <i class="bi bi-link-45deg text-sm"></i>
+                            <span id="copy-btn-text">Salin Link</span>
                         </button>
                     </div>
                 </div>
 
-            </article>
+            </div>
+        </header>
 
-            <!-- Featured Image (if available) -->
+        <!-- ARTICLE READING CONTAINER -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 lg:py-12 space-y-6">
+
+            <!-- Featured Image -->
             @if($post->image)
-                <div class="zl-card p-2 bg-white mb-4 text-center overflow-hidden">
-                    <x-storage-image :path="$post->image" alt="{{ $post->title }}" class="img-fluid rounded-3 w-100" style="max-height: 520px; object-fit: cover;" />
-                </div>
+                <figure class="zn-card p-2 sm:p-3 overflow-hidden m-0">
+                    <x-storage-image
+                        :path="$post->image"
+                        alt="{{ $post->title }}"
+                        class="w-full rounded-xl object-cover max-h-[540px]"
+                    />
+                </figure>
             @endif
 
-            <!-- Article Body Content Card -->
-            <div class="zl-card p-4 p-md-5 bg-white mb-4">
-                <div class="zl-article-content">
+            <!-- Main Article Body -->
+            <article class="zn-card p-6 sm:p-9 md:p-11">
+                <div class="zn-article-content">
                     {!! $post->content_with_auto_links !!}
                 </div>
 
-                <!-- Tags / Topics -->
                 @if($post->tags && count($post->tags) > 0)
-                    <div class="pt-4 mt-5 border-top border-2 border-secondary-subtle d-flex flex-wrap align-items-center gap-2">
-                        <span class="small fw-bold text-dark"><i class="bi bi-tags-fill me-1"></i> Topik Terkait:</span>
+                    <div class="pt-6 mt-8 flex flex-wrap items-center gap-2" style="border-top: 1px solid var(--zn-border);">
+                        <span class="zn-font-mono text-xs font-semibold mr-1" style="color: var(--zn-subtle);">
+                            <i class="bi bi-tags-fill mr-1"></i>TOPIK TERKAIT:
+                        </span>
                         @foreach($post->tags as $tag)
-                            <span class="zl-badge bg-light text-dark">#{{ $tag->name }}</span>
+                            <span class="zn-pill-neutral">#{{ $tag->name }}</span>
                         @endforeach
                     </div>
                 @endif
-            </div>
+            </article>
 
-            <!-- Like & Dislike Reaction Card -->
-            <div class="zl-card p-4 bg-white mb-4 border border-2 border-secondary-subtle">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <!-- Reader Reaction Card (Like / Dislike AJAX) -->
+            <section class="zn-card p-6 sm:p-7" aria-label="Tanggapan pembaca">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
                     <div>
-                        <div class="small text-uppercase fw-bold text-primary mb-1">
-                            <i class="bi bi-chat-heart me-1"></i> Tanggapan Pembaca
-                        </div>
-                        <h3 class="h5 fw-bold text-dark mb-1">Apakah artikel ini bermanfaat?</h3>
-                        <p class="text-secondary small mb-0">Beri apresiasi atau tanggapan Anda untuk membantu penulis menyajikan catatan yang lebih baik.</p>
+                        <p class="sales-eyebrow mb-1">FEEDBACK // TANGGAPAN PEMBACA</p>
+                        <h2 class="text-lg font-bold tracking-tight mb-1" style="color: var(--zn-text);">
+                            Apakah artikel ini bermanfaat?
+                        </h2>
+                        <p class="text-xs sm:text-sm m-0" style="color: var(--zn-muted);">
+                            Beri apresiasi atau tanggapan Anda untuk membantu penulis menyajikan catatan yang lebih baik.
+                        </p>
                     </div>
-                    <div class="d-flex align-items-center gap-2 shrink-0" id="reaction-container">
-                        @php
-                            $userReaction = session()->get('post_reaction_'.$post->id);
-                        @endphp
-                        <form method="POST" action="{{ route('blog.react', $post->slug) }}" class="d-inline reaction-form" data-type="like">
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0" id="reaction-container">
+                        <form method="POST" action="{{ route('blog.react', $post->slug) }}" class="inline reaction-form" data-type="like">
                             @csrf
                             <input type="hidden" name="type" value="like">
-                            <button type="submit" 
-                                id="btn-like" 
-                                class="btn {{ $userReaction === 'like' ? 'btn-success text-white shadow-sm' : 'btn-outline-success' }} border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2"
+                            <button type="submit"
+                                id="btn-like"
+                                class="zn-react-btn {{ $userReaction === 'like' ? 'is-like-active' : '' }}"
                                 title="Bermanfaat / Suka artikel ini">
-                                <i class="bi {{ $userReaction === 'like' ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up' }} fs-5"></i>
+                                <i class="bi {{ $userReaction === 'like' ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up' }}"></i>
                                 <span>Bermanfaat</span>
-                                <span class="badge {{ $userReaction === 'like' ? 'bg-white text-success' : 'bg-success text-white' }} rounded-pill ms-1" id="like-count">
-                                    {{ number_format($post->likes) }}
-                                </span>
+                                <span class="zn-react-count" id="like-count">{{ number_format($post->likes) }}</span>
                             </button>
                         </form>
 
-                        <form method="POST" action="{{ route('blog.react', $post->slug) }}" class="d-inline reaction-form" data-type="dislike">
+                        <form method="POST" action="{{ route('blog.react', $post->slug) }}" class="inline reaction-form" data-type="dislike">
                             @csrf
                             <input type="hidden" name="type" value="dislike">
-                            <button type="submit" 
-                                id="btn-dislike" 
-                                class="btn {{ $userReaction === 'dislike' ? 'btn-danger text-white shadow-sm' : 'btn-outline-secondary' }} border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2"
+                            <button type="submit"
+                                id="btn-dislike"
+                                class="zn-react-btn {{ $userReaction === 'dislike' ? 'is-dislike-active' : '' }}"
                                 title="Kurang bermanfaat">
-                                <i class="bi {{ $userReaction === 'dislike' ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down' }} fs-5"></i>
+                                <i class="bi {{ $userReaction === 'dislike' ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down' }}"></i>
                                 <span>Kurang</span>
-                                <span class="badge {{ $userReaction === 'dislike' ? 'bg-white text-danger' : 'bg-secondary text-white' }} rounded-pill ms-1" id="dislike-count">
-                                    {{ number_format($post->dislikes) }}
-                                </span>
+                                <span class="zn-react-count" id="dislike-count">{{ number_format($post->dislikes) }}</span>
                             </button>
                         </form>
                     </div>
                 </div>
-                <div id="reaction-feedback" class="small text-success fw-semibold mt-2" style="display: none;"></div>
-            </div>
+                <div id="reaction-feedback" class="text-xs font-semibold zn-font-mono mt-3" style="display: none; color: #16a34a;"></div>
+            </section>
 
-            <!-- Share & Feedback Card -->
-            <div class="zl-card p-4 bg-light mb-4">
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <!-- Share Knowledge Card -->
+            <section class="zn-card p-6 sm:p-7" style="background-color: var(--zn-surface-subtle);">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <div class="small text-uppercase fw-bold text-muted mb-1">Berbagi Pengetahuan</div>
-                        <h3 class="h5 fw-bold text-dark mb-0">Bermanfaat? Bagikan Catatan Belajar Ini</h3>
-                        <p class="text-secondary small mb-0 mt-1">Bantu rekan guru, siswa, atau pegiat pendidikan menemukan referensi ini.</p>
+                        <p class="zn-font-mono text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--zn-subtle);">
+                            BERBAGI PENGETAHUAN
+                        </p>
+                        <h2 class="text-lg font-bold tracking-tight mb-1" style="color: var(--zn-text);">
+                            Bermanfaat? Bagikan Catatan Ini
+                        </h2>
+                        <p class="text-xs sm:text-sm m-0" style="color: var(--zn-muted);">
+                            Bantu rekan guru, siswa, atau pegiat pendidikan menemukan referensi ini.
+                        </p>
                     </div>
-                    <div class="d-flex flex-wrap gap-2 shrink-0">
-                        <a href="https://api.whatsapp.com/send?text={{ $shareText }}" target="_blank" rel="noopener noreferrer" class="zl-btn zl-btn-success text-white">
-                            <i class="bi bi-whatsapp"></i> WhatsApp
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a href="https://api.whatsapp.com/send?text={{ $shareText }}" target="_blank" rel="noopener noreferrer"
+                            class="zn-btn !py-2.5 !px-4 text-xs sm:text-sm"
+                            style="background-color: #16a34a; border: 1px solid #16a34a; color: #ffffff;">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>WhatsApp</span>
                         </a>
-                        <button type="button" onclick="copyCurrentUrl()" class="zl-btn zl-btn-outline">
-                            <i class="bi bi-link-45deg"></i> Salin Tautan
+                        <button type="button" onclick="copyCurrentUrl()" class="zn-btn zn-btn-outline !py-2.5 !px-4 text-xs sm:text-sm">
+                            <i class="bi bi-link-45deg"></i>
+                            <span>Salin Tautan</span>
                         </button>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Author Profile Card -->
-            <div class="zl-card p-4 bg-white mb-4">
-                <div class="row g-3 align-items-center">
-                    <div class="col-auto">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 64px; height: 64px; font-size: 1.4rem; border: 2px solid #0f172a;">
-                            NS
-                        </div>
+            <section class="zn-card p-6 sm:p-7">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-xl zn-font-mono shrink-0" style="background-color: var(--zn-accent); color: #ffffff;">
+                        NS
                     </div>
-                    <div class="col">
-                        <div class="text-uppercase small fw-bold text-primary mb-1">Guru Pengampu &bull; Penulis</div>
-                        <h2 class="h5 fw-bold text-dark mb-1">{{ $profile->name ?? 'Nizar Suryadi, S.T.' }}</h2>
-                        <p class="text-secondary small mb-2">
-                            Guru Informatika di <strong>SMA Negeri 4 Tasikmalaya</strong>. Pengembang platform <em>Zarnizar Learning</em>, inisiator <em>SASTI</em>, dan peserta <strong>Apresiasi GTK 2026 Kategori Dedikatif</strong>.
+                    <div class="flex-1">
+                        <p class="sales-eyebrow mb-1">GURU PENGAMPU &bull; PENULIS</p>
+                        <h2 class="text-lg font-bold tracking-tight mb-1.5" style="color: var(--zn-text);">
+                            {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
+                        </h2>
+                        <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--zn-muted);">
+                            Guru Informatika di <strong style="color: var(--zn-text);">SMA Negeri 4 Tasikmalaya</strong>. Pengembang platform <em>Zarnizar Learning</em>, inisiator <em>SASTI</em>, dan peserta <strong style="color: var(--zn-text);">Apresiasi GTK 2026 Kategori Dedikatif</strong>.
                         </p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('profil') }}" class="btn btn-sm btn-outline-dark border-2">
-                                <i class="bi bi-person"></i> Profil Lengkap
+                        <div class="flex flex-wrap gap-2">
+                            <a href="{{ route('profil') }}" class="zn-btn zn-btn-outline !py-2 !px-3.5 text-xs">
+                                <i class="bi bi-person"></i>
+                                <span>Profil Lengkap</span>
                             </a>
-                            <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-primary border-2 border-dark text-white shadow-sm">
-                                <i class="bi bi-mortarboard"></i> Ruang Belajar Python
+                            <a href="{{ route('pembelajaran.index') }}" class="zn-btn zn-btn-primary !py-2 !px-3.5 text-xs">
+                                <i class="bi bi-mortarboard"></i>
+                                <span>Portal Pembelajaran</span>
                             </a>
-                            <a href="{{ route('gtk2026') }}" class="btn btn-sm btn-outline-dark border-2">
-                                <i class="bi bi-award"></i> Karya GTK 2026
+                            <a href="{{ route('gtk2026') }}" class="zn-btn zn-btn-outline !py-2 !px-3.5 text-xs">
+                                <i class="bi bi-award"></i>
+                                <span>Karya GTK 2026</span>
                             </a>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Previous & Next Article Navigation Cards -->
-            <div class="row g-3 mb-5">
-                <div class="col-md-6">
-                    @if($prevPost)
-                        <a href="{{ route('blog.show', $prevPost->slug) }}" class="zl-card zl-card-hover p-3 p-md-4 bg-white h-100 text-decoration-none text-dark d-block">
-                            <div class="small text-secondary fw-semibold mb-1">
-                                <i class="bi bi-arrow-left"></i> Artikel Sebelumnya
-                            </div>
-                            <div class="fw-bold text-dark line-clamp-2">
-                                {{ $prevPost->title }}
-                            </div>
-                            <div class="small text-muted mt-2">
-                                <i class="bi bi-calendar3"></i> {{ \Carbon\Carbon::parse($prevPost->published_at ?? $prevPost->created_at)->translatedFormat('d M Y') }}
-                            </div>
-                        </a>
-                    @else
-                        <div class="zl-card p-3 p-md-4 bg-light text-secondary h-100 opacity-75">
-                            <div class="small fw-semibold mb-1"><i class="bi bi-arrow-left"></i> Artikel Sebelumnya</div>
-                            <div class="small">Ini adalah artikel terawal dalam arsip.</div>
+            <!-- Previous & Next Article Navigation -->
+            <nav class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Navigasi artikel sebelumnya dan berikutnya">
+                @if($prevPost)
+                    <a href="{{ route('blog.show', $prevPost->slug) }}" class="zn-card zn-card-hover p-5 no-underline flex flex-col justify-between gap-2">
+                        <div class="zn-font-mono text-xs font-semibold flex items-center gap-1.5" style="color: var(--zn-accent);">
+                            <i class="bi bi-arrow-left"></i>
+                            <span>Artikel Sebelumnya</span>
                         </div>
-                    @endif
-                </div>
+                        <div class="font-bold text-sm sm:text-base line-clamp-2" style="color: var(--zn-text);">
+                            {{ $prevPost->title }}
+                        </div>
+                        <div class="zn-font-mono text-xs" style="color: var(--zn-subtle);">
+                            <i class="bi bi-calendar3 mr-1"></i>{{ \Carbon\Carbon::parse($prevPost->published_at ?? $prevPost->created_at)->translatedFormat('d M Y') }}
+                        </div>
+                    </a>
+                @else
+                    <div class="zn-card p-5 opacity-70" style="background-color: var(--zn-surface-subtle);">
+                        <div class="zn-font-mono text-xs font-semibold mb-1.5" style="color: var(--zn-subtle);">
+                            <i class="bi bi-arrow-left mr-1"></i>Artikel Sebelumnya
+                        </div>
+                        <div class="text-xs sm:text-sm" style="color: var(--zn-muted);">
+                            Ini adalah artikel terawal dalam arsip.
+                        </div>
+                    </div>
+                @endif
 
-                <div class="col-md-6">
-                    @if($nextPost)
-                        <a href="{{ route('blog.show', $nextPost->slug) }}" class="zl-card zl-card-hover p-3 p-md-4 bg-white h-100 text-decoration-none text-dark d-block text-md-end">
-                            <div class="small text-secondary fw-semibold mb-1">
-                                Artikel Berikutnya <i class="bi bi-arrow-right"></i>
-                            </div>
-                            <div class="fw-bold text-dark line-clamp-2">
-                                {{ $nextPost->title }}
-                            </div>
-                            <div class="small text-muted mt-2">
-                                <i class="bi bi-calendar3"></i> {{ \Carbon\Carbon::parse($nextPost->published_at ?? $nextPost->created_at)->translatedFormat('d M Y') }}
-                            </div>
-                        </a>
-                    @else
-                        <div class="zl-card p-3 p-md-4 bg-light text-secondary h-100 text-md-end opacity-75">
-                            <div class="small fw-semibold mb-1">Artikel Berikutnya <i class="bi bi-arrow-right"></i></div>
-                            <div class="small">Ini adalah artikel terbaru saat ini.</div>
+                @if($nextPost)
+                    <a href="{{ route('blog.show', $nextPost->slug) }}" class="zn-card zn-card-hover p-5 no-underline flex flex-col justify-between gap-2 md:text-right">
+                        <div class="zn-font-mono text-xs font-semibold flex items-center md:justify-end gap-1.5" style="color: var(--zn-accent);">
+                            <span>Artikel Berikutnya</span>
+                            <i class="bi bi-arrow-right"></i>
                         </div>
-                    @endif
-                </div>
-            </div>
+                        <div class="font-bold text-sm sm:text-base line-clamp-2" style="color: var(--zn-text);">
+                            {{ $nextPost->title }}
+                        </div>
+                        <div class="zn-font-mono text-xs" style="color: var(--zn-subtle);">
+                            <i class="bi bi-calendar3 mr-1"></i>{{ \Carbon\Carbon::parse($nextPost->published_at ?? $nextPost->created_at)->translatedFormat('d M Y') }}
+                        </div>
+                    </a>
+                @else
+                    <div class="zn-card p-5 md:text-right opacity-70" style="background-color: var(--zn-surface-subtle);">
+                        <div class="zn-font-mono text-xs font-semibold mb-1.5" style="color: var(--zn-subtle);">
+                            Artikel Berikutnya<i class="bi bi-arrow-right ml-1"></i>
+                        </div>
+                        <div class="text-xs sm:text-sm" style="color: var(--zn-muted);">
+                            Ini adalah artikel terbaru saat ini.
+                        </div>
+                    </div>
+                @endif
+            </nav>
 
             <!-- Related Articles Recommendations -->
             @if(isset($relatedPosts) && $relatedPosts->count() > 0)
-                <div class="mb-5">
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="zl-badge zl-badge-primary">Rekomendasi</span>
-                            <h2 class="h4 fw-bold text-dark mb-0">Artikel &amp; Catatan Terkait</h2>
+                <section class="pt-4">
+                    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+                        <div>
+                            <p class="sales-eyebrow mb-1">REKOMENDASI // LANJUT BACA</p>
+                            <h2 class="text-xl sm:text-2xl font-bold tracking-tight m-0" style="color: var(--zn-text);">
+                                Artikel &amp; Catatan Terkait
+                            </h2>
                         </div>
-                        <a href="{{ route('site.home') }}#blog" class="small fw-bold text-dark text-decoration-none">
-                            Lihat Semua <i class="bi bi-arrow-right"></i>
+                        <a href="{{ route('site.home') }}#blog" class="zn-font-mono text-xs font-semibold no-underline inline-flex items-center gap-1" style="color: var(--zn-accent);">
+                            Lihat Semua <span aria-hidden="true">→</span>
                         </a>
                     </div>
 
-                    <div class="row g-3">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         @foreach($relatedPosts as $rel)
-                            <div class="col-md-4">
-                                <a href="{{ route('blog.show', $rel->slug) }}" class="zl-card zl-card-hover p-4 bg-white h-100 text-decoration-none text-dark d-flex flex-column">
-                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                            <a href="{{ route('blog.show', $rel->slug) }}" class="zn-card zn-card-hover p-5 no-underline flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3 zn-font-mono text-[11px]">
                                         @if($rel->category)
-                                            <span class="zl-badge zl-badge-primary" style="font-size: 0.65rem;">
+                                            <span class="px-2 py-0.5 rounded font-semibold" style="background-color: var(--zn-accent-soft); color: var(--zn-accent); border: 1px solid var(--zn-accent-border);">
                                                 {{ $rel->category->name }}
                                             </span>
                                         @endif
-                                        <span class="text-muted small" style="font-size: 0.75rem;">
+                                        <span style="color: var(--zn-subtle);">
                                             {{ \Carbon\Carbon::parse($rel->published_at ?? $rel->created_at)->translatedFormat('d M Y') }}
                                         </span>
                                     </div>
-                                    <h3 class="h6 fw-bold text-dark mb-2 line-clamp-2">
+                                    <h3 class="text-sm sm:text-base font-bold leading-snug mb-2 line-clamp-2" style="color: var(--zn-text);">
                                         {{ $rel->title }}
                                     </h3>
-                                    <p class="text-secondary small mb-3 flex-grow-1 line-clamp-2">
-                                        {{ Str::limit(strip_tags($rel->content), 90) }}
+                                    <p class="text-xs leading-relaxed line-clamp-2 m-0" style="color: var(--zn-muted);">
+                                        {{ Str::limit(strip_tags($rel->content), 95) }}
                                     </p>
-                                    <div class="small text-primary fw-bold mt-auto">
-                                        Baca Catatan &rarr;
-                                    </div>
-                                </a>
-                            </div>
+                                </div>
+                                <div class="pt-3 zn-font-mono text-xs font-semibold" style="border-top: 1px solid var(--zn-border); color: var(--zn-accent);">
+                                    Baca Catatan →
+                                </div>
+                            </a>
                         @endforeach
                     </div>
-                </div>
+                </section>
             @endif
 
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-top border-2 border-dark py-4 mt-5 zl-no-print">
-        <div class="container" style="max-width: 960px;">
-            <div class="row g-4 align-items-center">
-                <div class="col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="fw-bold fs-5 text-dark">Z<span class="text-secondary">/</span> ZARNIZAR<span class="text-primary">.</span></span>
+    <!-- FOOTER (identik dengan Beranda) -->
+    <footer class="py-12 mt-8" style="background-color: #090d16; color: #f8fafc; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div class="sales-shell">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="zn-brand-emblem">Z/</span>
+                        <span class="text-lg font-bold tracking-tight">{{ $profile->name ?? 'Nizar Suryadi, S.T.' }}</span>
                     </div>
-                    <p class="text-muted small mb-1">
-                        Publikasi Artikel, Dokumentasi Karya &amp; Ruang Belajar Digital.
-                    </p>
-                    <p class="text-muted small mb-0">
-                        Oleh: <strong>{{ $profile->name ?? 'Nizar Suryadi, S.T.' }}</strong>
+                    <p class="text-xs text-slate-400 m-0">
+                        Guru Informatika SMAN 4 Tasikmalaya · Publikasi Artikel, Dokumentasi Karya &amp; Ruang Belajar Digital
                     </p>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <div class="d-flex justify-content-md-end flex-wrap gap-2 mb-2">
-                        <a href="{{ route('site.home') }}" class="badge text-bg-light border text-decoration-none">Beranda</a>
-                        <a href="{{ route('pembelajaran.index') }}" class="badge text-bg-light border text-decoration-none">Pembelajaran</a>
-                        <a href="{{ route('site.home') }}#portfolio" class="badge text-bg-light border text-decoration-none">Karya Inovasi</a>
-                        <a href="{{ route('site.home') }}#blog" class="badge text-bg-primary text-decoration-none">Artikel</a>
-                        <a href="{{ route('profil') }}" class="badge text-bg-light border text-decoration-none">Profil</a>
-                    </div>
-                    <div class="small text-secondary">
-                        &copy; {{ date('Y') }} zarnizar.com. All rights reserved.
-                    </div>
+
+                <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
+                    <a href="{{ route('site.home') }}" class="text-slate-300 hover:text-white no-underline">Beranda</a>
+                    <a href="{{ route('pembelajaran.index') }}" class="text-slate-300 hover:text-white no-underline">Portal Pembelajaran</a>
+                    <a href="{{ route('pembelajaran.plb.index') }}" class="text-slate-300 hover:text-white no-underline">Bab 6 PLB</a>
+                    <a href="{{ route('gtk2026') }}" class="text-slate-300 hover:text-white no-underline">GTK 2026</a>
+                    <a href="{{ route('profil') }}" class="text-slate-300 hover:text-white no-underline">Profil &amp; CV</a>
+                    <a href="{{ route('services') }}" class="text-slate-300 hover:text-white no-underline">Jasa Aplikasi</a>
+                    <a href="{{ route('kulapos') }}" class="text-slate-300 hover:text-white no-underline">KulaPOS</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="zn-font-mono text-xs text-slate-500">
+                    &copy; {{ date('Y') }} {{ $profile->name ?? 'Nizar Suryadi, S.T.' }} • zarnizar.com
+                </div>
+
+                <div class="flex items-center gap-3">
+                    @if(isset($socialLinks))
+                        @foreach($socialLinks as $link)
+                            <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer"
+                                class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition"
+                                style="border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);"
+                                title="{{ $link->name }}">
+                                <i class="{{ $link->icon ?? 'bi bi-link-45deg' }}"></i>
+                            </a>
+                        @endforeach
+                    @endif
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Toast Notification for Copied Link -->
-    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
-        <div id="copyToast" class="toast align-items-center text-bg-dark border-2 border-dark shadow" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body d-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                    <span>Tautan artikel berhasil disalin ke clipboard!</span>
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
+    <div id="copyToast" class="zn-toast" role="status" aria-live="polite">
+        <i class="bi bi-check-circle-fill text-emerald-400"></i>
+        <span>Tautan artikel berhasil disalin!</span>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
+        var copyToastTimer = null;
+
         function copyCurrentUrl() {
             navigator.clipboard.writeText(window.location.href).then(function() {
                 var toastEl = document.getElementById('copyToast');
                 if (toastEl) {
-                    var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
-                    toast.show();
+                    toastEl.classList.add('is-visible');
+                    clearTimeout(copyToastTimer);
+                    copyToastTimer = setTimeout(function() {
+                        toastEl.classList.remove('is-visible');
+                    }, 2800);
                 }
                 var btnText = document.getElementById('copy-btn-text');
                 if (btnText) {
@@ -780,7 +829,7 @@
             });
         }
 
-        // Reaction (Like / Dislike) handler
+        // Reaction (Like / Dislike) AJAX handler
         document.querySelectorAll('.reaction-form').forEach(function(form) {
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
@@ -822,31 +871,11 @@
                         var iconLike = btnLike ? btnLike.querySelector('i') : null;
                         var iconDislike = btnDislike ? btnDislike.querySelector('i') : null;
 
-                        if (data.userReaction === 'like') {
-                            if (btnLike) btnLike.className = 'btn btn-success text-white shadow-sm border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconLike) iconLike.className = 'bi bi-hand-thumbs-up-fill fs-5';
-                            if (likeCount) likeCount.className = 'badge bg-white text-success rounded-pill ms-1';
+                        if (btnLike) btnLike.classList.toggle('is-like-active', data.userReaction === 'like');
+                        if (iconLike) iconLike.className = data.userReaction === 'like' ? 'bi bi-hand-thumbs-up-fill' : 'bi bi-hand-thumbs-up';
 
-                            if (btnDislike) btnDislike.className = 'btn btn-outline-secondary border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconDislike) iconDislike.className = 'bi bi-hand-thumbs-down fs-5';
-                            if (dislikeCount) dislikeCount.className = 'badge bg-secondary text-white rounded-pill ms-1';
-                        } else if (data.userReaction === 'dislike') {
-                            if (btnDislike) btnDislike.className = 'btn btn-danger text-white shadow-sm border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconDislike) iconDislike.className = 'bi bi-hand-thumbs-down-fill fs-5';
-                            if (dislikeCount) dislikeCount.className = 'badge bg-white text-danger rounded-pill ms-1';
-
-                            if (btnLike) btnLike.className = 'btn btn-outline-success border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconLike) iconLike.className = 'bi bi-hand-thumbs-up fs-5';
-                            if (likeCount) likeCount.className = 'badge bg-success text-white rounded-pill ms-1';
-                        } else {
-                            if (btnLike) btnLike.className = 'btn btn-outline-success border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconLike) iconLike.className = 'bi bi-hand-thumbs-up fs-5';
-                            if (likeCount) likeCount.className = 'badge bg-success text-white rounded-pill ms-1';
-
-                            if (btnDislike) btnDislike.className = 'btn btn-outline-secondary border-2 d-flex align-items-center gap-2 fw-semibold px-3 py-2';
-                            if (iconDislike) iconDislike.className = 'bi bi-hand-thumbs-down fs-5';
-                            if (dislikeCount) dislikeCount.className = 'badge bg-secondary text-white rounded-pill ms-1';
-                        }
+                        if (btnDislike) btnDislike.classList.toggle('is-dislike-active', data.userReaction === 'dislike');
+                        if (iconDislike) iconDislike.className = data.userReaction === 'dislike' ? 'bi bi-hand-thumbs-down-fill' : 'bi bi-hand-thumbs-down';
 
                         var feedback = document.getElementById('reaction-feedback');
                         if (feedback) {
@@ -867,4 +896,5 @@
         });
     </script>
 </body>
+
 </html>

@@ -95,8 +95,9 @@
         .ck-content figure.image img {
             width: 100%;
             height: auto;
-            border: 4px solid #000;
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+            border: 1px solid var(--zn-border, #e2e8f0);
+            border-radius: 12px;
+            box-shadow: var(--zn-shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.05));
             display: block;
             margin: 0 auto;
         }
@@ -222,8 +223,8 @@
 
             <!-- Image Thumbnail -->
             @if($portfolio->image)
-                <div class="mb-12 border-[3px] border-black bg-gray-200">
-                    <x-storage-image :path="$portfolio->image" alt="{{ $portfolio->title }}" class="w-full h-auto object-cover max-h-[600px] grayscale hover:grayscale-0 transition duration-500" />
+                <div class="mb-10 rounded-xl overflow-hidden" style="border: 1px solid var(--zn-border); background-color: var(--zn-surface-subtle);">
+                    <x-storage-image :path="$portfolio->image" alt="{{ $portfolio->title }}" class="w-full h-auto object-cover max-h-[600px]" />
                 </div>
             @endif
 

@@ -34,8 +34,8 @@
             <a href="{{ route('gtk2026') }}" @if(request()->is('gtk2026*')) aria-current="page" class="zn-nav-active" @endif>
                 GTK 2026
             </a>
-            <a href="{{ route('site.home') }}#portfolio">Karya Inovasi</a>
-            <a href="{{ route('site.home') }}#blog">Artikel</a>
+            <a href="{{ route('site.home') }}#portfolio" @if(request()->routeIs('portfolio.*')) aria-current="page" class="zn-nav-active" @endif>Karya Inovasi</a>
+            <a href="{{ route('site.home') }}#blog" @if(request()->routeIs('blog.*')) aria-current="page" class="zn-nav-active" @endif>Artikel</a>
             <a href="{{ route('services') }}" @if(request()->routeIs('services')) aria-current="page" class="zn-nav-active" @endif>
                 Jasa Aplikasi
             </a>
@@ -76,15 +76,15 @@
                     <a href="{{ route('site.home') }}" class="{{ request()->routeIs('site.home') ? 'zn-nav-active' : '' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('pembelajaran.index') }}" class="zn-nav-active">
+                    <a href="{{ route('pembelajaran.index') }}" class="{{ request()->is('pembelajaran*') ? 'zn-nav-active' : '' }}">
                         Portal Pembelajaran (PLB &amp; Python)
                     </a>
-                    <a href="{{ route('gtk2026') }}">Apresiasi GTK 2026</a>
-                    <a href="{{ route('site.home') }}#portfolio">Karya &amp; Inovasi Digital</a>
-                    <a href="{{ route('site.home') }}#blog">Artikel &amp; Catatan</a>
-                    <a href="{{ route('profil') }}">Profil &amp; Curriculum Vitae (CV)</a>
-                    <a href="{{ route('kulapos') }}">Produk: KulaPOS</a>
-                    <a href="{{ route('services') }}">Jasa Aplikasi Web</a>
+                    <a href="{{ route('gtk2026') }}" class="{{ request()->is('gtk2026*') ? 'zn-nav-active' : '' }}">Apresiasi GTK 2026</a>
+                    <a href="{{ route('site.home') }}#portfolio" class="{{ request()->routeIs('portfolio.*') ? 'zn-nav-active' : '' }}">Karya &amp; Inovasi Digital</a>
+                    <a href="{{ route('site.home') }}#blog" class="{{ request()->routeIs('blog.*') ? 'zn-nav-active' : '' }}">Artikel &amp; Catatan</a>
+                    <a href="{{ route('profil') }}" class="{{ request()->routeIs('profil') ? 'zn-nav-active' : '' }}">Profil &amp; Curriculum Vitae (CV)</a>
+                    <a href="{{ route('kulapos') }}" class="{{ request()->routeIs('kulapos') ? 'zn-nav-active' : '' }}">Produk: KulaPOS</a>
+                    <a href="{{ route('services') }}" class="{{ request()->routeIs('services') ? 'zn-nav-active' : '' }}">Jasa Aplikasi Web</a>
                 </div>
             </details>
         </div>

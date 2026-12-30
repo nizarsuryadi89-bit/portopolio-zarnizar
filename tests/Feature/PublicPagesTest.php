@@ -216,6 +216,12 @@ test('refactored public pages render the Light/Dark theme switcher and anti-FOUC
         $this->get($url)
             ->assertOk()
             ->assertSee('data-theme-toggle', false)
-            ->assertSee('zarnizar_theme', false);
+            ->assertSee('zarnizar_theme', false)
+            ->assertSee('sales-nav', false);
     }
+
+    $this->get(route('blog.show', $post->slug))
+        ->assertOk()
+        ->assertSee('zn-tech-grid', false)
+        ->assertDontSee('bootstrap@5.3.3', false);
 });
