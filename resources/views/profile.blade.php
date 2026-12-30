@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <x-marketing-head 
-        :title="'Curriculum Vitae (CV) & Profil Rekam Jejak — ' . ($profile->name ?? 'Nizar Suryadi, S.T.') . ' | Zarnizar'" 
-        :description="'Curriculum Vitae (CV), profil lengkap, keahlian teknis (tech stack), riwayat pengalaman mengajar & rekayasa perangkat lunak, serta karya inovasi digital oleh Nizar Suryadi, S.T. (Guru Informatika SMAN 4 Tasikmalaya).'" 
-        :canonical="url()->current()" 
-        :settings="$settings" 
+
+    <x-marketing-head
+        :title="'Curriculum Vitae (CV) & Profil Rekam Jejak — '.($profile->name ?? 'Nizar Suryadi, S.T.').' | Zarnizar'"
+        :description="'Curriculum Vitae (CV), profil lengkap, keahlian teknis (tech stack), riwayat pengalaman mengajar & rekayasa perangkat lunak, serta karya inovasi digital oleh Nizar Suryadi, S.T. (Guru Informatika SMAN 4 Tasikmalaya).'"
+        :canonical="url()->current()"
+        :settings="$settings"
     />
 
     @if(!empty($settings['favicon']))
@@ -18,13 +18,13 @@
         <link rel="icon" href="{{ asset('favicon.ico') }}">
     @endif
 
-    <!-- Fonts -->
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono (identik dengan Beranda) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Styles / Scripts -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
@@ -32,17 +32,7 @@
     @endif
 
     <style>
-        body {
-            font-family: var(--zn-font-sans, 'Space Grotesk', sans-serif);
-            background-color: var(--zn-bg, #fafafa);
-            color: var(--zn-text, #0f172a);
-        }
-
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace !important;
-        }
-
-        /* Print Styles for Curriculum Vitae (CV) */
+        /* Clean Print Styles for A4 Curriculum Vitae (CV) */
         @media print {
             @page {
                 size: A4 portrait;
@@ -57,9 +47,9 @@
             html, body {
                 background: #ffffff !important;
                 background-image: none !important;
-                color: #000000 !important;
+                color: #0f172a !important;
                 font-size: 10pt !important;
-                line-height: 1.4 !important;
+                line-height: 1.45 !important;
             }
 
             .no-print,
@@ -74,16 +64,11 @@
                 display: block !important;
             }
 
-            .brutal-shadow,
-            .brutal-shadow-sm,
-            .brutal-shadow-hover {
+            .zn-card {
                 box-shadow: none !important;
                 transform: none !important;
-            }
-
-            .brutal-border {
-                border-width: 1px !important;
-                border-color: #000000 !important;
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
             }
 
             .print-break-inside-avoid {
@@ -91,26 +76,17 @@
                 page-break-inside: avoid !important;
             }
 
-            header {
-                padding-top: 0 !important;
+            header, section {
+                padding-top: 1rem !important;
                 padding-bottom: 1rem !important;
-                border-bottom: 1.5px solid #000000 !important;
-            }
-
-            section {
-                padding-top: 1.25rem !important;
-                padding-bottom: 1.25rem !important;
-                border-bottom: 1.5px solid #000000 !important;
                 background: #ffffff !important;
-            }
-
-            #about, #skills, #experience, #education, #portofolio-karya {
-                background: #ffffff !important;
+                background-image: none !important;
+                border-bottom: 1px solid #cbd5e1 !important;
             }
 
             a {
                 text-decoration: none !important;
-                color: #000000 !important;
+                color: #0f172a !important;
             }
 
             p, h1, h2, h3, h4, span, div {
@@ -121,28 +97,28 @@
     </style>
 </head>
 
-<body class="zn-body zn-page antialiased">
+<body class="zn-body zn-page antialiased flex flex-col min-h-screen">
 
     <a href="#main-content" class="sales-skip-link">Langsung ke isi</a>
     <x-sales-navigation />
 
-    <main id="main-content">
+    <main id="main-content" class="flex-1">
 
-        <!-- Print-Only Formal CV Header -->
-        <div class="hidden print-only mb-6 pb-4 border-b-2 border-black">
-            <div class="flex justify-between items-start">
+        <!-- Print-Only Formal A4 CV Header -->
+        <div class="hidden print-only mb-6 pb-4" style="border-bottom: 2px solid #0f172a;">
+            <div class="flex justify-between items-start gap-4">
                 <div>
-                    <span class="inline-block border border-black px-2 py-0.5 text-[9px] font-black uppercase tracking-widest bg-gray-100 mb-1">
+                    <span class="inline-block border border-slate-800 px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest bg-slate-100 mb-1">
                         CURRICULUM VITAE (CV)
                     </span>
-                    <h1 class="text-2xl font-black uppercase tracking-tight text-black">
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">
                         {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
                     </h1>
-                    <p class="text-xs font-bold text-gray-800 uppercase tracking-wider mt-0.5">
+                    <p class="text-xs font-semibold text-slate-700 mt-0.5">
                         Guru Informatika SMAN 4 Tasikmalaya · Software Engineer · Pengembang Ekosistem Digital Pendidikan
                     </p>
                 </div>
-                <div class="text-right text-[11px] text-gray-700 leading-tight">
+                <div class="text-right text-[11px] text-slate-700 leading-snug">
                     <div><strong>Domisili:</strong> {{ $profile->location ?? 'Kota Tasikmalaya' }}</div>
                     <div><strong>Email:</strong> {{ $profile->email ?? 'nizarsuryadi89@gmail.com' }}</div>
                     <div><strong>WhatsApp:</strong> +62 899-9770-477</div>
@@ -151,308 +127,379 @@
             </div>
         </div>
 
-        <!-- Breadcrumb & Top Header -->
-        <header class="py-10 md:py-16 border-b-[3px] border-black bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Breadcrumb -->
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3 no-print">
-                    <a href="{{ route('site.home') }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-[#f4f4f0] px-3.5 py-2 brutal-border brutal-shadow-hover transition">
-                        <i class="bi bi-arrow-left"></i> Kembali ke Beranda
+        <!-- HERO HEADER: Precision Technical Grid (identik dengan Beranda & Artikel) -->
+        <header class="zn-tech-grid py-12 lg:py-16" style="background-color: var(--zn-surface); border-bottom: 1px solid var(--zn-border);">
+            <div class="sales-shell">
+
+                <!-- Top Bar: Breadcrumb & Mode Badge -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-7 no-print">
+                    <a href="{{ route('site.home') }}" class="zn-btn zn-btn-outline !py-1.5 !px-3.5 text-xs">
+                        <i class="bi bi-arrow-left"></i>
+                        <span>Kembali ke Beranda</span>
                     </a>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gray-500 bg-[#f4f4f0] px-3 py-1.5 brutal-border">
-                        <i class="bi bi-file-earmark-person me-1"></i> Mode Curriculum Vitae (CV) &amp; Portofolio
+                    <span class="zn-pill-neutral">
+                        <i class="bi bi-file-earmark-person" aria-hidden="true"></i>
+                        Mode Curriculum Vitae (CV) &amp; Portofolio
                     </span>
                 </div>
 
-                <div class="max-w-4xl">
-                    <div class="inline-flex items-center gap-2 bg-navy-blue text-white text-xs font-bold px-3 py-1 brutal-border uppercase tracking-widest mb-4">
-                        <i class="bi bi-person-badge"></i> CURRICULUM VITAE &amp; REKAM JEJAK
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-black leading-tight mb-4">
-                        {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
-                    </h1>
-                    <p class="text-lg md:text-xl font-medium text-gray-700 leading-relaxed mb-6">
-                        Guru Informatika SMA Negeri 4 Tasikmalaya · Praktisi Rekayasa Perangkat Lunak · Pengembang Ekosistem Digital Pendidikan (SASTI &amp; Zarnizar Learning) · Peserta Apresiasi GTK 2026 Kategori Dedikatif.
-                    </p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Main Identity Copy -->
+                    <div class="lg:col-span-8">
+                        <span class="zn-pill mb-4">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            CURRICULUM VITAE &amp; REKAM JEJAK
+                        </span>
 
-                    <div class="flex flex-wrap items-center gap-3 no-print">
-                        <button type="button" onclick="window.print()" class="bg-black text-white px-5 py-3 font-bold uppercase tracking-wider text-xs brutal-border hover:bg-navy-blue transition inline-flex items-center gap-2 brutal-shadow-hover cursor-pointer">
-                            <i class="bi bi-printer-fill"></i> Cetak CV / Simpan PDF
-                        </button>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4" style="color: var(--zn-text);">
+                            {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
+                        </h1>
 
-                        @if($profile && $profile->cv_file)
-                            <a href="{{ Storage::url($profile->cv_file) }}" target="_blank" rel="noopener noreferrer" class="bg-white text-black px-5 py-3 font-bold uppercase tracking-wider text-xs brutal-border hover:bg-navy-blue hover:text-white transition inline-flex items-center gap-2 brutal-shadow-hover">
-                                <i class="bi bi-file-earmark-pdf"></i> Unduh File CV
-                            </a>
-                        @endif
+                        <p class="text-base sm:text-lg leading-relaxed mb-7 max-w-3xl" style="color: var(--zn-muted);">
+                            Guru Informatika SMA Negeri 4 Tasikmalaya · Praktisi Rekayasa Perangkat Lunak · Pengembang Ekosistem Digital Pendidikan (<strong style="color: var(--zn-text);">SASTI</strong> &amp; <strong style="color: var(--zn-text);">Zarnizar Learning</strong>) · Peserta Apresiasi GTK 2026 Kategori Dedikatif.
+                        </p>
 
-                        <a href="https://wa.me/628999770477" target="_blank" rel="noopener noreferrer" class="bg-white text-black px-5 py-3 font-bold uppercase tracking-wider text-xs brutal-border hover:bg-green-600 hover:text-white transition inline-flex items-center gap-2 brutal-shadow-hover">
-                            <i class="bi bi-whatsapp"></i> Hubungi via WhatsApp
-                        </a>
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 no-print">
+                            <button type="button" onclick="window.print()" class="zn-btn zn-btn-primary cursor-pointer">
+                                <i class="bi bi-printer-fill"></i>
+                                <span>Cetak CV / Simpan PDF</span>
+                            </button>
 
-                        <div class="flex items-center gap-2">
-                            @foreach($socialLinks as $link)
-                                <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white text-black brutal-border hover:bg-navy-blue hover:text-white transition flex items-center justify-center text-base" title="{{ $link->platform ?? 'Social' }}">
-                                    <i class="{{ $link->icon ?? 'bi bi-link-45deg' }}"></i>
+                            @if($profile && $profile->cv_file)
+                                <a href="{{ Storage::url($profile->cv_file) }}" target="_blank" rel="noopener noreferrer" class="zn-btn zn-btn-outline">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                    <span>Unduh File CV</span>
                                 </a>
-                            @endforeach
+                            @endif
+
+                            <a href="https://wa.me/628999770477" target="_blank" rel="noopener noreferrer" class="zn-btn zn-btn-outline">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>Hubungi via WhatsApp</span>
+                            </a>
+
+                            <div class="flex items-center gap-2">
+                                @foreach($socialLinks as $link)
+                                    <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer"
+                                        class="w-10 h-10 rounded-xl flex items-center justify-center no-underline transition"
+                                        style="background-color: var(--zn-surface); border: 1px solid var(--zn-border-strong); color: var(--zn-text);"
+                                        title="{{ $link->platform ?? $link->name ?? 'Social' }}">
+                                        <i class="{{ $link->icon ?? 'bi bi-link-45deg' }}"></i>
+                                    </a>
+                                @endforeach
+                            </div>
                         </div>
+
+                        <p class="text-xs mt-4 no-print flex items-center gap-1.5" style="color: var(--zn-subtle);">
+                            <i class="bi bi-info-circle" style="color: var(--zn-accent);"></i>
+                            <span>Tips: Klik <strong style="color: var(--zn-text);">"Cetak CV / Simpan PDF"</strong> untuk mencetak langsung atau menyimpannya sebagai file PDF Curriculum Vitae standar A4 siap pakai.</span>
+                        </p>
                     </div>
 
-                    <p class="text-xs text-gray-500 font-medium mt-4 no-print flex items-center gap-1.5">
-                        <i class="bi bi-info-circle text-navy-blue"></i> Tips: Klik <strong>"Cetak CV / Simpan PDF"</strong> untuk mencetak langsung atau menyimpannya sebagai file PDF Curriculum Vitae standar A4 siap pakai.
-                    </p>
+                    <!-- Right Compact Contact Snapshot Card -->
+                    <aside class="lg:col-span-4 zn-card p-5 space-y-3.5" aria-label="Ringkasan kontak dan identitas">
+                        <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--zn-border);">
+                            <span class="zn-font-mono text-xs font-semibold" style="color: var(--zn-muted);">profile.metadata</span>
+                            <span class="zn-font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">● AVAILABLE</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg print-break-inside-avoid" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                                <div class="zn-font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--zn-subtle);">DOMISILI</div>
+                                <div class="font-semibold" style="color: var(--zn-text);">{{ $profile->location ?? 'Kota Tasikmalaya, Jawa Barat' }}</div>
+                            </div>
+
+                            <div class="p-3 rounded-lg print-break-inside-avoid" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                                <div class="zn-font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--zn-subtle);">EMAIL RESMI</div>
+                                <div class="font-semibold truncate" style="color: var(--zn-text);">{{ $profile->email ?? 'nizarsuryadi89@gmail.com' }}</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="p-3 rounded-lg print-break-inside-avoid" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                                    <div class="zn-font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--zn-subtle);">WHATSAPP</div>
+                                    <div class="font-semibold text-xs" style="color: var(--zn-text);">+62 899-9770-477</div>
+                                </div>
+                                <div class="p-3 rounded-lg print-break-inside-avoid" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                                    <div class="zn-font-mono text-[10px] uppercase tracking-wider mb-0.5" style="color: var(--zn-subtle);">PORTAL</div>
+                                    <div class="font-semibold text-xs" style="color: var(--zn-accent);">zarnizar.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
 
             </div>
         </header>
 
-        <!-- Section 01 & 02: About & Skills Grid -->
-        <section class="border-b-[3px] border-black">
-            <div class="flex flex-col md:flex-row">
-                
-                <!-- About Column -->
-                <div id="about" class="md:w-1/2 p-8 md:p-16 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black bg-white">
-                    <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-2">
-                        <span class="bg-black text-white px-2">01</span> PROFIL GURU &amp; DEVELOPER
-                    </h2>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-4">RINGKASAN EKSEKUTIF / EXECUTIVE SUMMARY</span>
-                    
-                    <div class="inline-block bg-navy-blue text-white text-xs font-bold px-3 py-1 brutal-border uppercase mb-6 tracking-wider">
-                        Guru Informatika SMAN 4 Tasikmalaya · Peserta GTK 2026 Dedikatif
-                    </div>
-                    
-                    <div class="text-base sm:text-lg font-medium leading-relaxed whitespace-pre-line text-gray-800 mb-8 text-justify">
-                        {{ $profile->description ?? 'Guru Informatika di SMAN 4 Tasikmalaya dengan dedikasi mengintegrasikan teknologi dan rekayasa perangkat lunak dalam ekosistem pembelajaran modern. Berpengalaman dalam merancang sistem informasi manajemen sekolah, media pembelajaran koding interaktif, dan transformasi digital yang berdampak nyata bagi guru dan siswa.' }}
-                    </div>
+        <!-- SECTION 01 & 02: About & Tech Stack -->
+        <section class="py-14 lg:py-20" style="background-color: var(--zn-bg); border-bottom: 1px solid var(--zn-border);">
+            <div class="sales-shell">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        @if($profile && $profile->location)
-                            <div class="bg-[#f4f4f0] brutal-border p-4 print-break-inside-avoid">
-                                <div class="text-xs font-bold uppercase text-gray-500 mb-1">LOCATION / DOMISILI</div>
-                                <div class="font-bold text-black">{{ $profile->location }}</div>
-                            </div>
-                        @endif
-                        @if($profile && $profile->email)
-                            <div class="bg-[#f4f4f0] brutal-border p-4 print-break-inside-avoid">
-                                <div class="text-xs font-bold uppercase text-gray-500 mb-1">EMAIL RESMI</div>
-                                <div class="font-bold truncate text-black">{{ $profile->email }}</div>
-                            </div>
-                        @endif
-                        <div class="bg-[#f4f4f0] brutal-border p-4 print-break-inside-avoid">
-                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">WHATSAPP / TELEPON</div>
-                            <div class="font-bold text-black">+62 899-9770-477</div>
-                        </div>
-                        <div class="bg-[#f4f4f0] brutal-border p-4 print-break-inside-avoid">
-                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">WEBSITE &amp; PORTOFOLIO</div>
-                            <div class="font-bold text-black">zarnizar.com</div>
+                    <!-- 01: Executive Summary / About -->
+                    <div id="about" class="lg:col-span-6 zn-card p-6 sm:p-8 print-break-inside-avoid">
+                        <p class="sales-eyebrow mb-1">01 // PROFIL GURU &amp; DEVELOPER</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3" style="color: var(--zn-text);">
+                            Ringkasan Eksekutif
+                        </h2>
+
+                        <span class="zn-pill mb-5">
+                            Guru Informatika SMAN 4 Tasikmalaya · GTK 2026 Dedikatif
+                        </span>
+
+                        <div class="text-sm sm:text-base leading-relaxed whitespace-pre-line text-justify" style="color: var(--zn-muted);">
+                            {{ $profile->description ?? 'Guru Informatika di SMAN 4 Tasikmalaya dengan dedikasi mengintegrasikan teknologi dan rekayasa perangkat lunak dalam ekosistem pembelajaran modern. Berpengalaman dalam merancang sistem informasi manajemen sekolah, media pembelajaran koding interaktif, dan transformasi digital yang berdampak nyata bagi guru dan siswa.' }}
                         </div>
                     </div>
-                </div>
 
-                <!-- Tech Stack Column -->
-                <div id="skills" class="md:w-1/2 p-8 md:p-16 bg-[#f4f4f0]">
-                    <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-2">
-                        <span class="bg-navy-blue text-white px-2 brutal-border">02</span> TECH STACK
-                    </h2>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-8">KOMPETENSI TEKNIS &amp; PENGEMBANGAN SISTEM</span>
+                    <!-- 02: Tech Stack -->
+                    <div id="skills" class="lg:col-span-6 zn-card p-6 sm:p-8">
+                        <p class="sales-eyebrow mb-1">02 // TECH STACK</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2" style="color: var(--zn-text);">
+                            Kompetensi Teknis &amp; Pengembangan Sistem
+                        </h2>
+                        <p class="text-xs sm:text-sm mb-6" style="color: var(--zn-muted);">
+                            Teknologi utama yang digunakan dalam pengajaran Informatika serta pengembangan sistem produksi.
+                        </p>
 
-                    @if($skills->isEmpty())
-                        <div class="bg-white brutal-border p-8 text-center font-bold">NO MODULES LOADED.</div>
-                    @else
-                        <div class="flex flex-wrap gap-4">
-                            @foreach($skills as $skill)
-                                <div class="bg-white brutal-border brutal-shadow-hover p-4 flex flex-col justify-between print-break-inside-avoid" style="width: calc(50% - 8px); min-width: 140px;">
-                                    <div class="flex justify-between items-start mb-4">
-                                        @if($skill->icon)
-                                            <i class="{{ $skill->icon }} text-3xl text-black"></i>
-                                        @else
-                                            <i class="bi bi-cpu text-3xl text-black"></i>
-                                        @endif
+                        @if($skills->isEmpty())
+                            <div class="p-8 rounded-xl text-center zn-font-mono text-sm" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border); color: var(--zn-muted);">
+                                NO MODULES LOADED.
+                            </div>
+                        @else
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                @foreach($skills as $skill)
+                                    <div class="p-4 rounded-xl transition print-break-inside-avoid" style="background-color: var(--zn-surface-subtle); border: 1px solid var(--zn-border);">
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg" style="background-color: var(--zn-accent-soft); color: var(--zn-accent); border: 1px solid var(--zn-accent-border);">
+                                                @if($skill->icon)
+                                                    <i class="{{ $skill->icon }}"></i>
+                                                @else
+                                                    <i class="bi bi-cpu"></i>
+                                                @endif
+                                            </div>
+                                            @if($skill->percentage)
+                                                <span class="zn-font-mono text-sm font-bold" style="color: var(--zn-text);">{{ $skill->percentage }}%</span>
+                                            @endif
+                                        </div>
+
+                                        <div class="font-bold text-sm mb-1.5" style="color: var(--zn-text);">{{ $skill->name }}</div>
+
                                         @if($skill->percentage)
-                                            <span class="font-black text-xl text-black">{{ $skill->percentage }}%</span>
+                                            <div class="w-full h-1.5 rounded-full overflow-hidden mb-2.5" style="background-color: var(--zn-border);">
+                                                <div class="h-full rounded-full" style="width: {{ min(100, max(0, (int) $skill->percentage)) }}%; background-color: var(--zn-accent);"></div>
+                                            </div>
                                         @endif
-                                    </div>
-                                    <div>
-                                        <div class="font-bold uppercase tracking-widest text-sm text-black">{{ $skill->name }}</div>
-                                        @if($skill->category)
-                                            <div class="text-[10px] bg-black text-white px-1.5 py-0.5 inline-block mt-1 font-bold uppercase">{{ $skill->category }}</div>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
 
+                                        @if($skill->category)
+                                            <span class="zn-pill-neutral !py-0.5 !px-2 !text-[10px]">{{ strtoupper($skill->category) }}</span>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                </div>
             </div>
         </section>
 
-        <!-- Section 03: Experience & Education -->
-        <section class="py-16 md:py-24 border-b-[3px] border-black bg-white" id="experience">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-2 text-center">
-                    <span class="bg-navy-blue text-white px-2 brutal-border">03</span> SYSTEM LOGS (EXP)
-                </h2>
-                <span class="text-xs font-bold uppercase tracking-wider text-gray-500 block text-center mb-12">RIWAYAT PENGALAMAN PROFESIONAL &amp; DATA PENDIDIKAN</span>
+        <!-- SECTION 03: Experience & Education -->
+        <section class="py-14 lg:py-20" style="background-color: var(--zn-surface); border-bottom: 1px solid var(--zn-border);" id="experience">
+            <div class="sales-shell">
+                <div class="max-w-2xl mb-10">
+                    <p class="sales-eyebrow mb-1">03 // SYSTEM LOGS (EXP)</p>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2" style="color: var(--zn-text);">
+                        Riwayat Pengalaman &amp; Pendidikan
+                    </h2>
+                    <p class="text-sm m-0" style="color: var(--zn-muted);">
+                        Rekam jejak profesional di dunia pendidikan Informatika, manajemen sarana digital sekolah, dan rekayasa perangkat lunak.
+                    </p>
+                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
-                    <!-- Experience -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Experience Timeline -->
                     <div>
-                        <h3 class="text-2xl font-black uppercase mb-6 border-b-[3px] border-black pb-2 flex items-center gap-2">
-                            <i class="bi bi-briefcase-fill text-navy-blue"></i> WORK_HISTORY
-                        </h3>
-                        @forelse($experiences as $exp)
-                            <div class="mb-8 relative pl-6 border-l-[3px] border-black print-break-inside-avoid">
-                                <div class="absolute w-4 h-4 bg-navy-blue brutal-border -left-[10px] top-1"></div>
-                                <div class="text-xs font-bold uppercase bg-black text-white inline-block px-2 py-1 mb-2">
-                                    {{ \Carbon\Carbon::parse($exp->start_date)->format('M Y') }} -
-                                    @if($exp->is_current) PRESENT @else
-                                        {{ $exp->end_date ? \Carbon\Carbon::parse($exp->end_date)->format('M Y') : 'PRESENT' }}
+                        <div class="flex items-center gap-2.5 pb-3 mb-6" style="border-bottom: 1px solid var(--zn-border);">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background-color: var(--zn-accent-soft); color: var(--zn-accent); border: 1px solid var(--zn-accent-border);">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </span>
+                            <h3 class="text-lg font-bold tracking-tight m-0" style="color: var(--zn-text);">
+                                Pengalaman Profesional
+                            </h3>
+                            <span class="zn-font-mono text-[11px] ml-auto" style="color: var(--zn-subtle);">WORK_HISTORY</span>
+                        </div>
+
+                        <div class="space-y-5">
+                            @forelse($experiences as $exp)
+                                <div class="relative pl-6 print-break-inside-avoid" style="border-left: 2px solid var(--zn-border-strong);">
+                                    <span class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full" style="background-color: var(--zn-accent); box-shadow: 0 0 0 4px var(--zn-surface);"></span>
+
+                                    <div class="zn-card p-5">
+                                        <span class="zn-pill-neutral mb-2.5">
+                                            {{ \Carbon\Carbon::parse($exp->start_date)->format('M Y') }} —
+                                            @if($exp->is_current)
+                                                PRESENT
+                                            @else
+                                                {{ $exp->end_date ? \Carbon\Carbon::parse($exp->end_date)->format('M Y') : 'PRESENT' }}
+                                            @endif
+                                        </span>
+                                        <h4 class="text-base sm:text-lg font-bold mb-0.5" style="color: var(--zn-text);">{{ $exp->position }}</h4>
+                                        <div class="text-xs sm:text-sm font-semibold mb-2.5" style="color: var(--zn-accent);">{{ $exp->organization }}</div>
+                                        @if($exp->description)
+                                            <p class="text-xs sm:text-sm leading-relaxed m-0 text-justify" style="color: var(--zn-muted);">{{ $exp->description }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+                            @empty
+                                <p class="text-sm italic" style="color: var(--zn-subtle);">Belum ada data pengalaman.</p>
+                            @endforelse
+                        </div>
+                    </div>
+
+                    <!-- Education Cards -->
+                    <div id="education">
+                        <div class="flex items-center gap-2.5 pb-3 mb-6" style="border-bottom: 1px solid var(--zn-border);">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background-color: var(--zn-accent-soft); color: var(--zn-accent); border: 1px solid var(--zn-accent-border);">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </span>
+                            <h3 class="text-lg font-bold tracking-tight m-0" style="color: var(--zn-text);">
+                                Riwayat Pendidikan
+                            </h3>
+                            <span class="zn-font-mono text-[11px] ml-auto" style="color: var(--zn-subtle);">TRAINING_DATA</span>
+                        </div>
+
+                        <div class="space-y-5">
+                            @forelse($educations as $edu)
+                                <div class="zn-card p-5 sm:p-6 print-break-inside-avoid" style="background-color: var(--zn-surface-subtle);">
+                                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                                        <h4 class="text-base sm:text-lg font-bold m-0" style="color: var(--zn-text);">{{ $edu->institution }}</h4>
+                                        <span class="zn-pill shrink-0">
+                                            {{ $edu->start_year }} — {{ $edu->end_year ?? 'NOW' }}
+                                        </span>
+                                    </div>
+                                    <div class="text-sm font-semibold pb-3 mb-3" style="color: var(--zn-accent); border-bottom: 1px solid var(--zn-border);">
+                                        {{ $edu->degree }} in {{ $edu->field }}
+                                    </div>
+                                    @if($edu->description)
+                                        <p class="text-xs sm:text-sm leading-relaxed m-0 text-justify" style="color: var(--zn-muted);">{{ $edu->description }}</p>
                                     @endif
                                 </div>
-                                <h4 class="text-xl font-bold uppercase text-black">{{ $exp->position }}</h4>
-                                <div class="font-bold text-navy-blue mb-2">{{ $exp->organization }}</div>
-                                <p class="text-sm font-medium text-gray-700 leading-relaxed text-justify">{{ $exp->description }}</p>
-                            </div>
-                        @empty
-                            <p class="font-bold italic text-gray-500">No data found.</p>
-                        @endforelse
-                    </div>
-
-                    <!-- Education -->
-                    <div id="education">
-                        <h3 class="text-2xl font-black uppercase mb-6 border-b-[3px] border-black pb-2 flex items-center gap-2">
-                            <i class="bi bi-mortarboard-fill text-navy-blue"></i> TRAINING_DATA
-                        </h3>
-                        @forelse($educations as $edu)
-                            <div class="mb-8 bg-[#f4f4f0] brutal-border p-6 brutal-shadow print-break-inside-avoid">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h4 class="text-xl font-bold uppercase w-3/4 text-black">{{ $edu->institution }}</h4>
-                                    <span class="bg-black text-white text-xs font-bold px-2 py-1 brutal-border shrink-0">
-                                        {{ $edu->start_year }} - {{ $edu->end_year ?? 'NOW' }}
-                                    </span>
-                                </div>
-                                <div class="font-bold text-base border-b-2 border-dashed border-black pb-2 mb-2 text-navy-blue">
-                                    {{ $edu->degree }} in {{ $edu->field }}
-                                </div>
-                                <p class="text-sm font-medium text-gray-700 leading-relaxed text-justify">{{ $edu->description }}</p>
-                            </div>
-                        @empty
-                            <p class="font-bold italic text-gray-500">No data found.</p>
-                        @endforelse
+                            @empty
+                                <p class="text-sm italic" style="color: var(--zn-subtle);">Belum ada data pendidikan.</p>
+                            @endforelse
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 04: Portofolio & Rekam Jejak Karya Digital -->
-        <section class="py-16 md:py-24 border-b-[3px] border-black bg-[#f4f4f0]" id="portofolio-karya">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="bg-black text-white px-3 py-1 font-bold text-xs uppercase tracking-widest brutal-border mb-3 inline-block">
-                        REKAM JEJAK DIGITAL &amp; INOVASI
-                    </span>
-                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-black">
-                        Portofolio &amp; Karya Inovasi
-                    </h2>
-                    <p class="text-gray-600 font-medium mt-3">
+        <!-- SECTION 04: Portofolio & Rekam Jejak Karya Digital -->
+        <section class="py-14 lg:py-20" style="background-color: var(--zn-bg); border-bottom: 1px solid var(--zn-border);" id="portofolio-karya">
+            <div class="sales-shell">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <p class="sales-eyebrow mb-1">04 // REKAM JEJAK DIGITAL &amp; INOVASI</p>
+                        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight m-0" style="color: var(--zn-text);">
+                            Portofolio &amp; Karya Inovasi
+                        </h2>
+                    </div>
+                    <p class="text-sm max-w-md m-0" style="color: var(--zn-muted);">
                         Kumpulan sistem informasi manajemen sekolah, media pembelajaran interaktif, serta aplikasi yang telah dibangun dan diimplementasikan.
                     </p>
                 </div>
 
                 <!-- Showcase Unggulan: SASTI, Zarnizar Learning, GTK 2026 -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                    
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                     <!-- Card 1: SASTI -->
-                    <div class="bg-white brutal-border brutal-shadow p-6 flex flex-col justify-between print-break-inside-avoid">
+                    <article class="zn-card zn-card-hover p-6 flex flex-col justify-between gap-4 print-break-inside-avoid">
                         <div>
-                            <div class="text-xs font-black uppercase bg-navy-blue text-white px-2 py-1 brutal-border inline-block mb-3">
-                                EKOSISTEM SEKOLAH
-                            </div>
-                            <h3 class="text-2xl font-black uppercase text-black mb-2">SASTI Patas</h3>
-                            <p class="text-sm text-gray-700 font-medium leading-relaxed mb-4">
+                            <span class="zn-pill mb-3">EKOSISTEM SEKOLAH</span>
+                            <h3 class="text-xl font-bold tracking-tight mb-2" style="color: var(--zn-text);">SASTI Patas</h3>
+                            <p class="text-sm leading-relaxed m-0" style="color: var(--zn-muted);">
                                 Sistem Administrasi &amp; Sarana Terintegrasi SMAN 4 Tasikmalaya. Mengelola digitalisasi persuratan, inventaris, presensi, dan layanan sekolah terpadu.
                             </p>
                         </div>
-                        <a href="{{ route('site.home') }}#portfolio" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-navy-blue underline hover:text-black no-print">
-                            Lihat Dokumentasi Proyek &rarr;
+                        <a href="{{ route('site.home') }}#portfolio" class="zn-font-mono text-xs font-semibold no-underline inline-flex items-center gap-1 no-print" style="color: var(--zn-accent);">
+                            Lihat Dokumentasi Proyek <span aria-hidden="true">→</span>
                         </a>
-                    </div>
+                    </article>
 
                     <!-- Card 2: Zarnizar Learning -->
-                    <div class="bg-white brutal-border brutal-shadow p-6 flex flex-col justify-between print-break-inside-avoid">
+                    <article class="zn-card zn-card-hover p-6 flex flex-col justify-between gap-4 print-break-inside-avoid">
                         <div>
-                            <div class="text-xs font-black uppercase bg-black text-white px-2 py-1 brutal-border inline-block mb-3">
-                                MEDIA PEMBELAJARAN
-                            </div>
-                            <h3 class="text-2xl font-black uppercase text-black mb-2">Zarnizar Learning</h3>
-                            <p class="text-sm text-gray-700 font-medium leading-relaxed mb-4">
-                                Platform interaktif 4 pertemuan (8 JP) untuk siswa memahami eksekusi kode Python dengan Visual Code Tracer dan In-Browser Playground.
+                            <span class="zn-pill mb-3">MEDIA PEMBELAJARAN</span>
+                            <h3 class="text-xl font-bold tracking-tight mb-2" style="color: var(--zn-text);">Zarnizar Learning</h3>
+                            <p class="text-sm leading-relaxed m-0" style="color: var(--zn-muted);">
+                                Portal pembelajaran interaktif untuk siswa SMA — mencakup proyek Praktik Lintas Bidang (PLB) berbasis smartphone dan Visual Code Tracer Python.
                             </p>
                         </div>
-                        <a href="{{ route('pembelajaran.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-navy-blue underline hover:text-black no-print">
-                            Buka Ruang Belajar &rarr;
+                        <a href="{{ route('pembelajaran.index') }}" class="zn-font-mono text-xs font-semibold no-underline inline-flex items-center gap-1 no-print" style="color: var(--zn-accent);">
+                            Buka Portal Pembelajaran <span aria-hidden="true">→</span>
                         </a>
-                    </div>
+                    </article>
 
                     <!-- Card 3: GTK 2026 -->
-                    <div class="bg-white brutal-border brutal-shadow p-6 flex flex-col justify-between print-break-inside-avoid">
+                    <article class="zn-card zn-card-hover p-6 flex flex-col justify-between gap-4 print-break-inside-avoid">
                         <div>
-                            <div class="text-xs font-black uppercase bg-amber-500 text-black px-2 py-1 brutal-border inline-block mb-3">
-                                PRAKTIK BAIK
-                            </div>
-                            <h3 class="text-2xl font-black uppercase text-black mb-2">Apresiasi GTK 2026</h3>
-                            <p class="text-sm text-gray-700 font-medium leading-relaxed mb-4">
+                            <span class="zn-pill-neutral mb-3">PRAKTIK BAIK</span>
+                            <h3 class="text-xl font-bold tracking-tight mb-2" style="color: var(--zn-text);">Apresiasi GTK 2026</h3>
+                            <p class="text-sm leading-relaxed m-0" style="color: var(--zn-muted);">
                                 Karya inovasi dan pengabdian guru Informatika dalam transformasi digital sekolah berjudul <em>"Dari Kebutuhan Menjadi Pengabdian"</em>.
                             </p>
                         </div>
-                        <a href="{{ route('gtk2026') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-navy-blue underline hover:text-black no-print">
-                            Buka Presentasi Slide &rarr;
+                        <a href="{{ route('gtk2026') }}" class="zn-font-mono text-xs font-semibold no-underline inline-flex items-center gap-1 no-print" style="color: var(--zn-accent);">
+                            Buka Presentasi Slide <span aria-hidden="true">→</span>
                         </a>
-                    </div>
-
+                    </article>
                 </div>
 
                 <!-- Portfolio Projects Grid -->
                 @if(isset($portfolios) && $portfolios->count() > 0)
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($portfolios as $item)
-                            <article class="bg-white brutal-border brutal-shadow hover:-translate-y-1 hover:shadow-[6px_6px_0px_#000] transition flex flex-col overflow-hidden print-break-inside-avoid">
+                            <article class="zn-card zn-card-hover overflow-hidden flex flex-col group print-break-inside-avoid">
                                 @if($item->image)
-                                    <div class="h-48 border-b-[3px] border-black bg-gray-100 overflow-hidden relative">
-                                        <x-storage-image :path="$item->image" loading="lazy" alt="{{ $item->title }}" class="w-full h-full object-cover" />
+                                    <div class="h-48 relative overflow-hidden" style="background-color: var(--zn-surface-subtle); border-bottom: 1px solid var(--zn-border);">
+                                        <x-storage-image :path="$item->image" loading="lazy" alt="{{ $item->title }}"
+                                            class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                                        @if($item->date)
+                                            <div class="absolute top-3 right-3 zn-font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md" style="background: rgba(15, 23, 42, 0.85); color: #f8fafc;">
+                                                {{ \Carbon\Carbon::parse($item->date)->format('M Y') }}
+                                            </div>
+                                        @endif
                                     </div>
                                 @endif
-                                <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
                                     <div>
-                                        <div class="flex items-center justify-between text-xs font-bold text-gray-500 mb-2">
-                                            <span class="bg-[#f4f4f0] px-2 py-0.5 brutal-border text-black uppercase">
-                                                {{ $item->category ?? 'PORTFOLIO' }}
+                                        <div class="flex items-center justify-between gap-2 mb-2.5 zn-font-mono text-[11px]">
+                                            <span class="px-2 py-0.5 rounded font-semibold" style="background-color: var(--zn-accent-soft); color: var(--zn-accent); border: 1px solid var(--zn-accent-border);">
+                                                {{ strtoupper($item->category ?? 'PORTFOLIO') }}
                                             </span>
-                                            @if($item->date)
-                                                <span>{{ \Carbon\Carbon::parse($item->date)->format('M Y') }}</span>
+                                            @if(!$item->image && $item->date)
+                                                <span style="color: var(--zn-subtle);">{{ \Carbon\Carbon::parse($item->date)->format('M Y') }}</span>
                                             @endif
                                         </div>
-                                        <h3 class="text-xl font-bold uppercase text-black mb-2">
-                                            <a href="{{ route('portfolio.show', $item->slug) }}" class="hover:text-navy-blue transition">
+                                        <h3 class="text-lg font-bold tracking-tight mb-2">
+                                            <a href="{{ route('portfolio.show', $item->slug) }}" class="no-underline transition" style="color: var(--zn-text);">
                                                 {{ $item->title }}
                                             </a>
                                         </h3>
-                                        <p class="text-sm text-gray-600 font-medium line-clamp-3 mb-4 text-justify">
-                                            {{ Str::limit(strip_tags($item->description), 110) }}
+                                        <p class="text-xs sm:text-sm leading-relaxed line-clamp-3 m-0" style="color: var(--zn-muted);">
+                                            {{ Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(str_replace('><', '> <', $item->description)))), 120) }}
                                         </p>
                                     </div>
-                                    <a href="{{ route('portfolio.show', $item->slug) }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase text-navy-blue underline hover:text-black mt-auto no-print">
-                                        Detail Karya &rarr;
-                                    </a>
+                                    <div class="pt-4 flex items-center justify-between no-print" style="border-top: 1px solid var(--zn-border);">
+                                        <span class="zn-font-mono text-[11px]" style="color: var(--zn-subtle);">CASE STUDY</span>
+                                        <a href="{{ route('portfolio.show', $item->slug) }}" class="text-xs font-semibold inline-flex items-center gap-1 no-underline" style="color: var(--zn-accent);">
+                                            Detail Karya <span aria-hidden="true">→</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </article>
                         @endforeach
                     </div>
                 @endif
-
             </div>
         </section>
 
@@ -461,39 +508,53 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-black text-white py-12 border-t-[4px] border-navy-blue">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-black uppercase tracking-tighter text-stroke-white mb-2">
-                {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}
-            </h2>
-            <p class="text-xs uppercase font-bold tracking-widest text-gray-400 mb-6">
-                Guru Informatika SMAN 4 Tasikmalaya · Media Pembelajaran &amp; Inovasi Digital
-            </p>
+    <!-- FOOTER (identik dengan Beranda & Artikel) -->
+    <footer class="py-12" style="background-color: #090d16; color: #f8fafc; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div class="sales-shell">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="zn-brand-emblem">Z/</span>
+                        <span class="text-lg font-bold tracking-tight">{{ $profile->name ?? 'Nizar Suryadi, S.T.' }}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 m-0">
+                        Guru Informatika SMAN 4 Tasikmalaya · Media Pembelajaran &amp; Inovasi Digital
+                    </p>
+                </div>
 
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-xs font-bold uppercase tracking-wider">
-                <a href="{{ route('site.home') }}" class="text-gray-300 hover:text-white underline">Beranda</a>
-                <a href="{{ route('pembelajaran.index') }}" class="text-gray-300 hover:text-white underline">Pembelajaran Python</a>
-                <a href="{{ route('gtk2026') }}" class="text-gray-300 hover:text-white underline">Apresiasi GTK 2026</a>
-                <a href="{{ route('profil') }}" class="text-white font-black underline">Profil &amp; Portofolio</a>
-                <a href="{{ route('site.home') }}#blog" class="text-gray-300 hover:text-white underline">Artikel</a>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
+                    <a href="{{ route('site.home') }}" class="text-slate-300 hover:text-white no-underline">Beranda</a>
+                    <a href="{{ route('pembelajaran.index') }}" class="text-slate-300 hover:text-white no-underline">Portal Pembelajaran</a>
+                    <a href="{{ route('pembelajaran.plb.index') }}" class="text-slate-300 hover:text-white no-underline">Bab 6 PLB</a>
+                    <a href="{{ route('gtk2026') }}" class="text-slate-300 hover:text-white no-underline">GTK 2026</a>
+                    <a href="{{ route('profil') }}" class="text-white font-semibold no-underline">Profil &amp; CV</a>
+                    <a href="{{ route('services') }}" class="text-slate-300 hover:text-white no-underline">Jasa Aplikasi</a>
+                    <a href="{{ route('kulapos') }}" class="text-slate-300 hover:text-white no-underline">KulaPOS</a>
+                </div>
             </div>
 
-            <div class="flex justify-center gap-4 mb-6">
-                @foreach($socialLinks as $link)
-                    <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white text-black brutal-border hover:bg-navy-blue hover:text-white transition flex items-center justify-center text-lg">
-                        <i class="{{ $link->icon ?? 'bi bi-link-45deg' }}"></i>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="zn-font-mono text-xs text-slate-500">
+                    &copy; {{ date('Y') }} {{ $profile->name ?? 'Nizar Suryadi, S.T.' }} • zarnizar.com
+                </div>
+
+                <div class="flex items-center gap-3">
+                    @foreach($socialLinks as $link)
+                        <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition"
+                            style="border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);"
+                            title="{{ $link->platform ?? $link->name ?? 'Social' }}">
+                            <i class="{{ $link->icon ?? 'bi bi-link-45deg' }}"></i>
+                        </a>
+                    @endforeach
+                    <a href="{{ route('login') }}" class="zn-font-mono text-xs text-slate-400 hover:text-white underline underline-offset-4 ml-2">
+                        Admin
                     </a>
-                @endforeach
-            </div>
-
-            <a href="{{ route('login') }}" class="inline-block text-xs text-gray-400 underline mb-4">Login admin</a>
-            <div class="font-bold uppercase tracking-widest text-xs text-gray-500">
-                &copy; {{ date('Y') }} {{ $profile->name ?? 'Nizar Suryadi, S.T.' }}. All Rights Reserved.
+                </div>
             </div>
         </div>
     </footer>
 
 </body>
-</html>
 
+</html>
