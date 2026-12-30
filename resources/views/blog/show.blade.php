@@ -277,6 +277,91 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
+        /* Precision Tech Refinement & Dark Reading Mode for Blog */
+        .zl-card {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        .zl-navbar {
+            border-bottom: 1px solid #e2e8f0 !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(12px);
+        }
+
+        .zn-blog-theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        html[data-theme="dark"] body,
+        html[data-theme="dark"] .zl-app {
+            background-color: #090d16 !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .zl-navbar,
+        html[data-theme="dark"] footer.bg-white {
+            background: rgba(9, 13, 22, 0.92) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .zl-card,
+        html[data-theme="dark"] .bg-white {
+            background-color: #111827 !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .bg-light {
+            background-color: #0f172a !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #e2e8f0 !important;
+        }
+
+        html[data-theme="dark"] .text-dark,
+        html[data-theme="dark"] .zl-article-content strong,
+        html[data-theme="dark"] .zl-article-content b,
+        html[data-theme="dark"] .zl-article-content h1,
+        html[data-theme="dark"] .zl-article-content h2,
+        html[data-theme="dark"] .zl-article-content h3 {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .zl-article-content,
+        html[data-theme="dark"] .zl-article-content p,
+        html[data-theme="dark"] .zl-article-content div:not(.image):not(.raw-html-embed),
+        html[data-theme="dark"] .zl-article-content li,
+        html[data-theme="dark"] .text-secondary,
+        html[data-theme="dark"] .text-muted {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme="dark"] .zl-article-content a {
+            color: #60a5fa !important;
+        }
+
+        html[data-theme="dark"] .btn-outline-dark {
+            color: #e2e8f0 !important;
+            border-color: rgba(255, 255, 255, 0.22) !important;
+        }
+
+        html[data-theme="dark"] .zn-blog-theme-btn {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+        }
     </style>
 </head>
 <body class="zl-app">
@@ -294,23 +379,27 @@
 
                 <!-- Nav Links -->
                 <nav class="d-flex align-items-center flex-wrap gap-2">
-                    <a href="{{ route('site.home') }}" class="btn btn-sm btn-outline-dark border-2">
+                    <a href="{{ route('site.home') }}" class="btn btn-sm btn-outline-dark">
                         <i class="bi bi-house-door"></i> Beranda
                     </a>
-                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-outline-dark border-2">
+                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-outline-dark">
                         <i class="bi bi-mortarboard"></i> Pembelajaran
                     </a>
-                    <a href="{{ route('site.home') }}#portfolio" class="btn btn-sm btn-outline-dark border-2 d-none d-md-inline-flex">
+                    <a href="{{ route('site.home') }}#portfolio" class="btn btn-sm btn-outline-dark d-none d-md-inline-flex">
                         <i class="bi bi-grid-fill"></i> Karya Inovasi
                     </a>
-                    <a href="{{ route('site.home') }}#blog" class="btn btn-sm btn-primary text-white border-2 border-dark shadow-sm fw-bold">
+                    <a href="{{ route('site.home') }}#blog" class="btn btn-sm btn-primary text-white fw-semibold">
                         <i class="bi bi-journal-text"></i> Artikel
                     </a>
-                    <a href="{{ route('profil') }}" class="btn btn-sm btn-outline-dark border-2 d-none d-sm-inline-flex">
+                    <a href="{{ route('profil') }}" class="btn btn-sm btn-outline-dark d-none d-sm-inline-flex">
                         <i class="bi bi-person"></i> Profil
                     </a>
-                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-warning border-2 border-dark text-dark fw-bold shadow-sm">
-                        Mulai Belajar <i class="bi bi-arrow-up-right"></i>
+                    <button type="button" data-theme-toggle class="zn-blog-theme-btn" aria-label="Ganti mode terang atau gelap" aria-pressed="false" title="Ganti tema">
+                        <span class="zn-icon-moon" aria-hidden="true"><i class="bi bi-moon"></i></span>
+                        <span class="zn-icon-sun" style="display: none;" aria-hidden="true"><i class="bi bi-sun"></i></span>
+                    </button>
+                    <a href="{{ route('pembelajaran.index') }}" class="btn btn-sm btn-primary text-white fw-semibold">
+                        Mulai Belajar <i class="bi bi-arrow-right"></i>
                     </a>
                 </nav>
             </div>

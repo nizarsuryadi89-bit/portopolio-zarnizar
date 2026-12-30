@@ -200,3 +200,22 @@ test('visitors can like, switch reaction, and cancel reaction on blog articles',
         ->post(route('blog.react', $post->slug), ['type' => 'dislike'])
         ->assertRedirect(route('blog.show', $post->slug));
 });
+
+test('refactored public pages render the Light/Dark theme switcher and anti-FOUC script', function (): void {
+    $post = PostFactory::new()->create();
+    $portfolio = PortfolioFactory::new()->create();
+
+    foreach ([
+        route('site.home'),
+        route('profil'),
+        route('services'),
+        route('kulapos'),
+        route('blog.show', $post->slug),
+        route('portfolio.show', $portfolio->slug),
+    ] as $url) {
+        $this->get($url)
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee('zarnizar_theme', false);
+    }
+});

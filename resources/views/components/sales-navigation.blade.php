@@ -14,49 +14,79 @@
         <a href="{{ route('site.home') }}" class="sales-brand" aria-label="Zarnizar, beranda">
             @if($siteLogo)
                 <img src="{{ $siteLogo }}" alt="Logo Zarnizar"
-                    class="w-8 h-8 rounded border-2 border-black object-cover shrink-0 shadow-[2px_2px_0px_#000]" width="32"
-                    height="32">
+                    class="zn-brand-logo" width="32" height="32">
+            @else
+                <span class="zn-brand-emblem" aria-hidden="true">Z/</span>
             @endif
-            <span>Z<span aria-hidden="true">/</span> ZARNIZAR<span class="sales-brand-dot"
-                    aria-hidden="true">.</span></span>
-            <span
-                class="hidden sm:inline-block ml-1 text-[10px] font-bold uppercase tracking-wider bg-navy-blue text-white px-2 py-0.5 rounded brutal-border">Edukasi</span>
+            <span class="zn-brand-text">
+                <span class="zn-brand-name">zarnizar<span class="sales-brand-dot" aria-hidden="true">.com</span></span>
+                <span class="zn-brand-sub">EDTECH &amp; SYSTEMS</span>
+            </span>
         </a>
-        <details class="sales-mobile-menu">
-            <summary>Menu <span aria-hidden="true">☰</span></summary>
-            <div class="sales-mobile-links">
-                <a href="{{ route('site.home') }}"
-                    class="font-bold {{ request()->routeIs('site.home') ? 'text-navy-blue' : '' }}">
-                    <i class="bi bi-house-door me-1"></i> Beranda
-                </a>
-                <a href="{{ route('pembelajaran.index') }}" class="font-bold text-navy-blue">
-                    🎓 Pembelajaran Python (8 JP)
-                </a>
-                <a href="{{ route('gtk2026') }}">Apresiasi GTK 2026</a>
-                <a href="{{ route('site.home') }}#portfolio">Karya &amp; Inovasi Digital</a>
-                <a href="{{ route('site.home') }}#blog">Artikel &amp; Catatan Belajar</a>
-                <a href="{{ route('profil') }}">Profil &amp; Curriculum Vitae (CV)</a>
-                <hr class="border-gray-200 my-1">
-                <a href="{{ route('kulapos') }}" class="text-xs text-gray-600">Produk / KulaPOS</a>
-                <a href="{{ route('services') }}" class="text-xs text-gray-600">Konsultasi Layanan</a>
-            </div>
-        </details>
+
         <div class="sales-desktop-links">
-            <a href="{{ route('site.home') }}" @if(request()->routeIs('site.home')) aria-current="page"
-            class="font-bold text-navy-blue" @endif>
-                <i class="bi bi-house-door me-1"></i> Beranda
+            <a href="{{ route('site.home') }}" @if(request()->routeIs('site.home')) aria-current="page" class="zn-nav-active" @endif>
+                Beranda
             </a>
-            <a href="{{ route('pembelajaran.index') }}" @if(request()->is('pembelajaran*')) aria-current="page" @endif
-                class="font-bold text-navy-blue">
-                <i class="bi bi-mortarboard me-1"></i> Pembelajaran
+            <a href="{{ route('pembelajaran.index') }}" @if(request()->is('pembelajaran*')) aria-current="page" class="zn-nav-active" @endif>
+                Pembelajaran
             </a>
-            <a href="{{ route('gtk2026') }}" @if(request()->is('gtk2026*')) aria-current="page" @endif>GTK 2026</a>
+            <a href="{{ route('gtk2026') }}" @if(request()->is('gtk2026*')) aria-current="page" class="zn-nav-active" @endif>
+                GTK 2026
+            </a>
             <a href="{{ route('site.home') }}#portfolio">Karya Inovasi</a>
             <a href="{{ route('site.home') }}#blog">Artikel</a>
-            <a href="{{ route('profil') }}" @if(request()->routeIs('profil')) class="font-bold text-navy-blue"
-            @endif>Profil &amp; CV</a>
-            <a href="{{ route('pembelajaran.index') }}" class="sales-nav-cta">Mulai Belajar <span
-                    aria-hidden="true">↗</span></a>
+            <a href="{{ route('services') }}" @if(request()->routeIs('services')) aria-current="page" class="zn-nav-active" @endif>
+                Jasa Aplikasi
+            </a>
+            <a href="{{ route('profil') }}" @if(request()->routeIs('profil')) aria-current="page" class="zn-nav-active" @endif>
+                Profil &amp; CV
+            </a>
+
+            <button type="button" data-theme-toggle class="zn-theme-btn" aria-label="Ganti mode terang atau gelap" aria-pressed="false" title="Ganti ke Mode Gelap (Dark)">
+                <span class="zn-icon-moon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <span class="zn-icon-sun" style="display: none;" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </span>
+            </button>
+
+            <a href="{{ route('pembelajaran.index') }}" class="sales-nav-cta">
+                Mulai Belajar <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="zn-mobile-controls">
+            <button type="button" data-theme-toggle class="zn-theme-btn" aria-label="Ganti mode terang atau gelap" aria-pressed="false" title="Ganti tema">
+                <span class="zn-icon-moon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <span class="zn-icon-sun" style="display: none;" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </span>
+            </button>
+
+            <details class="sales-mobile-menu">
+                <summary>
+                    <span>Menu</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </summary>
+                <div class="sales-mobile-links">
+                    <a href="{{ route('site.home') }}" class="{{ request()->routeIs('site.home') ? 'zn-nav-active' : '' }}">
+                        Beranda
+                    </a>
+                    <a href="{{ route('pembelajaran.index') }}" class="zn-nav-active">
+                        Portal Pembelajaran (PLB &amp; Python)
+                    </a>
+                    <a href="{{ route('gtk2026') }}">Apresiasi GTK 2026</a>
+                    <a href="{{ route('site.home') }}#portfolio">Karya &amp; Inovasi Digital</a>
+                    <a href="{{ route('site.home') }}#blog">Artikel &amp; Catatan</a>
+                    <a href="{{ route('profil') }}">Profil &amp; Curriculum Vitae (CV)</a>
+                    <a href="{{ route('kulapos') }}">Produk: KulaPOS</a>
+                    <a href="{{ route('services') }}">Jasa Aplikasi Web</a>
+                </div>
+            </details>
         </div>
     </div>
 </nav>

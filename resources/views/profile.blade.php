@@ -33,44 +33,9 @@
 
     <style>
         body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #f4f4f0;
-            background-image: radial-gradient(#000 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .brutal-border {
-            border: 3px solid #000;
-        }
-
-        .brutal-shadow {
-            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
-        }
-
-        .brutal-shadow-sm {
-            box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1);
-        }
-
-        .brutal-shadow-hover {
-            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
-            transition: all 0.2s ease-in-out;
-        }
-
-        .brutal-shadow-hover:hover {
-            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
-            transform: translate(4px, 4px);
-        }
-
-        .text-navy-blue {
-            color: #1e3a8a;
-        }
-
-        .bg-navy-blue {
-            background-color: #1e3a8a;
-        }
-
-        .border-navy-blue {
-            border-color: #1e3a8a;
+            font-family: var(--zn-font-sans, 'Space Grotesk', sans-serif);
+            background-color: var(--zn-bg, #fafafa);
+            color: var(--zn-text, #0f172a);
         }
 
         .font-mono {
@@ -156,7 +121,7 @@
     </style>
 </head>
 
-<body class="text-gray-900 antialiased selection:bg-navy-blue selection:text-white">
+<body class="zn-body zn-page antialiased">
 
     <a href="#main-content" class="sales-skip-link">Langsung ke isi</a>
     <x-sales-navigation />

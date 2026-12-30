@@ -19,6 +19,49 @@
 @if(!empty($settings['google_site_verification']))
     <meta name="google-site-verification" content="{{ $settings['google_site_verification'] }}">
 @endif
+<script>
+    (function () {
+        var key = 'zarnizar_theme';
+        function resolveTheme() {
+            try {
+                var saved = localStorage.getItem(key);
+                if (saved === 'dark' || saved === 'light') {
+                    return saved;
+                }
+            } catch (e) {}
+            return 'light';
+        }
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+            try {
+                localStorage.setItem(key, theme);
+            } catch (e) {}
+            document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+                var isDark = theme === 'dark';
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('title', isDark ? 'Ganti ke Mode Terang (Light)' : 'Ganti ke Mode Gelap (Dark)');
+                var sun = btn.querySelector('.zn-icon-sun');
+                var moon = btn.querySelector('.zn-icon-moon');
+                if (sun) sun.style.display = isDark ? 'inline-flex' : 'none';
+                if (moon) moon.style.display = isDark ? 'none' : 'inline-flex';
+            });
+        }
+        var initial = resolveTheme();
+        document.documentElement.setAttribute('data-theme', initial);
+        document.documentElement.style.colorScheme = initial;
+        window.toggleZarnizarTheme = function () {
+            var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        };
+        document.addEventListener('DOMContentLoaded', function () {
+            applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+            document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+                btn.addEventListener('click', window.toggleZarnizarTheme);
+            });
+        });
+    })();
+</script>
 @if(preg_match('/^G-[A-Z0-9]{4,20}$/', $settings['ga4_measurement_id'] ?? ''))
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $settings['ga4_measurement_id'] }}"></script>
     <script>

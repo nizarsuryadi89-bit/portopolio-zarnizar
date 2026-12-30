@@ -23,50 +23,17 @@
     @endif
     
     <style>
-        body { 
-            font-family: 'Space Grotesk', sans-serif; 
-            background-color: #f4f4f0;
-            background-image: radial-gradient(#000 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-        
-        .brutal-border {
-            border: 3px solid #000;
+        body {
+            font-family: var(--zn-font-sans, 'Space Grotesk', sans-serif);
+            background-color: var(--zn-bg, #fafafa);
+            color: var(--zn-text, #0f172a);
         }
 
-        .brutal-shadow {
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
-        }
-
-        .brutal-shadow-hover {
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
-            transition: all 0.2s ease-in-out;
-        }
-        
-        .brutal-shadow-hover:hover {
-            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
-            transform: translate(4px, 4px);
-        }
-
-        .text-stroke {
-            -webkit-text-stroke: 2px #000;
-            color: transparent;
-        }
-
-        .text-stroke-white {
-            -webkit-text-stroke: 1px #000;
-            color: #fff;
-        }
-
-                .bg-navy-blue { background-color: #1e3a8a; }
-        .text-navy-blue { color: #1e3a8a; }
-        .border-navy-blue { border-color: #1e3a8a; }
-
-        /* CKEditor Content Styling */
+        /* CKEditor Content Styling (Light & Dark aware) */
         .ck-content {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: #000;
+            font-size: 1.0625rem;
+            line-height: 1.85;
+            color: var(--zn-text, #0f172a);
             text-align: justify;
             text-justify: inter-word;
         }
@@ -77,27 +44,26 @@
         }
         .ck-content p {
             margin-bottom: 1.5rem;
+            color: var(--zn-muted, #475569);
             text-align: justify;
             text-justify: inter-word;
         }
         .ck-content strong, .ck-content b {
-            font-weight: 800;
-            color: #000;
+            font-weight: 700;
+            color: var(--zn-text, #0f172a);
         }
         .ck-content a {
-            font-weight: 700;
-            color: #1e3a8a;
+            font-weight: 600;
+            color: var(--zn-accent, #2563eb);
             text-decoration: underline;
-            text-decoration-thickness: 3px;
             text-underline-offset: 4px;
-            transition: all 0.2s;
+            transition: opacity 0.15s ease;
         }
         .ck-content a:hover {
-            background-color: #1e3a8a;
-            color: #fff;
+            opacity: 0.8;
         }
         .ck-content ul {
-            list-style-type: square;
+            list-style-type: disc;
             padding-left: 2rem;
             margin-bottom: 1.5rem;
         }
@@ -167,8 +133,8 @@
             margin: 0.5rem;
         }
         .ck-content .image-inline img {
-            border: 3px solid #000;
-            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            border: 1px solid var(--zn-border, #e2e8f0);
+            border-radius: 10px;
             max-width: 100%;
             height: auto;
         }
@@ -176,8 +142,8 @@
         .ck-content p > img {
             max-width: 100%;
             height: auto;
-            border: 4px solid #000;
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+            border: 1px solid var(--zn-border, #e2e8f0);
+            border-radius: 12px;
             margin: 2rem auto;
             display: block;
         }
@@ -195,44 +161,41 @@
         }
 
         .ck-content h2 {
-            font-size: 2.25rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-top: 3rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-top: 2.5rem;
             margin-bottom: 1rem;
-            border-bottom: 4px solid #000;
+            border-bottom: 1px solid var(--zn-border, #e2e8f0);
             padding-bottom: 0.5rem;
-            display: inline-block;
+            color: var(--zn-text, #0f172a);
         }
         .ck-content h3 {
-            font-size: 1.75rem;
-            font-weight: 800;
+            font-size: 1.35rem;
+            font-weight: 700;
             margin-top: 2rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--zn-text, #0f172a);
         }
         .ck-content h4 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-size: 1.05rem;
+            font-weight: 700;
             margin-top: 1.5rem;
-            margin-bottom: 1rem;
-            background-color: #000;
-            color: #fff;
-            padding: 0.25rem 0.75rem;
-            display: inline-block;
+            margin-bottom: 0.75rem;
+            color: var(--zn-accent, #2563eb);
         }
         .ck-content blockquote {
-            border-left: 6px solid #000;
-            background-color: #f4f4f0;
-            padding: 1.5rem;
-            margin: 2rem 0;
+            border-left: 3px solid var(--zn-accent, #2563eb);
+            background-color: var(--zn-surface-subtle, #f4f6f9);
+            border-radius: 0 10px 10px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.75rem 0;
             font-style: italic;
-            font-weight: 600;
-            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            color: var(--zn-text, #0f172a);
         }
     </style>
 </head>
-<body class="text-gray-900 antialiased selection:bg-navy-blue selection:text-white">
+<body class="zn-body zn-page antialiased">
     
     <x-sales-navigation />
 
